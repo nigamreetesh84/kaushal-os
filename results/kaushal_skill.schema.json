@@ -1,0 +1,318 @@
+{
+  "$defs": {
+    "ChangeLogEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "note"
+      ],
+      "title": "ChangeLogEntry",
+      "type": "object"
+    },
+    "EscalateRule": {
+      "additionalProperties": false,
+      "properties": {
+        "sentiment": {
+          "anyOf": [
+            {
+              "const": "angry",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sentiment"
+        },
+        "mentions": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mentions"
+        }
+      },
+      "title": "EscalateRule",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "learned_from": {
+          "description": "Past conversations this skill was learned from",
+          "minimum": 0,
+          "title": "Learned From",
+          "type": "integer"
+        },
+        "coverage": {
+          "description": "Share of mined conversation volume",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Coverage",
+          "type": "number"
+        },
+        "holdout_accuracy": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Router accuracy on held-out chats of this skill",
+          "title": "Holdout Accuracy"
+        },
+        "answer_consistency": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Share of evidence chats where the owner gave the usual answer",
+          "title": "Answer Consistency"
+        },
+        "sample_conversation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sample Conversation Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "learned_from",
+        "coverage"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Example": {
+      "additionalProperties": false,
+      "properties": {
+        "in": {
+          "minLength": 1,
+          "title": "In",
+          "type": "string"
+        },
+        "out": {
+          "minLength": 1,
+          "title": "Out",
+          "type": "string"
+        }
+      },
+      "required": [
+        "in",
+        "out"
+      ],
+      "title": "Example",
+      "type": "object"
+    },
+    "Tools": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed",
+          "type": "array"
+        },
+        "needs_approval": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Needs Approval",
+          "type": "array"
+        },
+        "forbidden": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden",
+          "type": "array"
+        }
+      },
+      "title": "Tools",
+      "type": "object"
+    },
+    "Trigger": {
+      "additionalProperties": false,
+      "properties": {
+        "intents": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Intents",
+          "type": "array"
+        },
+        "min_confidence": {
+          "default": 0.6,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "intents"
+      ],
+      "title": "Trigger",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kaushal_format": {
+      "default": "0.1",
+      "title": "Kaushal Format",
+      "type": "string"
+    },
+    "skill": {
+      "pattern": "^[a-z][a-z0-9_]{2,63}$",
+      "title": "Skill",
+      "type": "string"
+    },
+    "title": {
+      "default": "",
+      "title": "Title",
+      "type": "string"
+    },
+    "version": {
+      "default": "0.1.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "owner": {
+      "title": "Owner",
+      "type": "string"
+    },
+    "origin": {
+      "default": "mined",
+      "enum": [
+        "mined",
+        "authored",
+        "marketplace"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "trust_rung": {
+      "default": 0,
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Trust Rung",
+      "type": "integer"
+    },
+    "category": {
+      "default": "general",
+      "enum": [
+        "general",
+        "sensitive"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "sensitive_topics": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Sensitive Topics",
+      "type": "array"
+    },
+    "language": {
+      "items": {
+        "enum": [
+          "en",
+          "hi",
+          "hinglish"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Language",
+      "type": "array"
+    },
+    "trigger": {
+      "$ref": "#/$defs/Trigger"
+    },
+    "evidence": {
+      "$ref": "#/$defs/Evidence"
+    },
+    "instructions": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Instructions",
+      "type": "array"
+    },
+    "tools": {
+      "$ref": "#/$defs/Tools"
+    },
+    "escalate_if": {
+      "items": {
+        "$ref": "#/$defs/EscalateRule"
+      },
+      "title": "Escalate If",
+      "type": "array"
+    },
+    "examples": {
+      "items": {
+        "$ref": "#/$defs/Example"
+      },
+      "minItems": 1,
+      "title": "Examples",
+      "type": "array"
+    },
+    "changelog": {
+      "items": {
+        "$ref": "#/$defs/ChangeLogEntry"
+      },
+      "title": "Changelog",
+      "type": "array"
+    }
+  },
+  "required": [
+    "skill",
+    "owner",
+    "language",
+    "trigger",
+    "evidence",
+    "instructions",
+    "examples"
+  ],
+  "title": "Kaushal Skill",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaushal.dev/schema/skill/0.1"
+}

@@ -1,0 +1,70 @@
+kaushal_format: '0.1'
+skill: bulk_order
+title: bulk / packs / rate
+version: 0.1.0
+owner: chai_patti
+origin: mined
+trust_rung: 1
+category: general
+sensitive_topics: []
+language:
+- en
+- hinglish
+trigger:
+  intents:
+  - bulk_order
+  min_confidence: 0.6
+evidence:
+  learned_from: 60
+  coverage: 0.0285
+  holdout_accuracy: 1.0
+  answer_consistency: 0.9
+  sample_conversation_ids:
+  - chai_patti-20260722-01154
+  - chai_patti-20260827-01940
+  - chai_patti-20260101-01526
+  - chai_patti-20260605-01796
+  - chai_patti-20260827-00044
+  - chai_patti-20260208-00623
+  - chai_patti-20260424-00449
+  - chai_patti-20260623-01953
+  - chai_patti-20260116-00015
+  - chai_patti-20260510-00902
+instructions:
+- Greet the customer by name
+- State the figure 15 exactly as the owner does
+- State the figure 50 exactly as the owner does
+- Share the link chaipatti.in/bulk
+- Reply in the customer's language (en, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: hello ji 200 pack chahiye office ke liye, bulk rate kya hai 🙏
+  out: '{customer_name} ji, 50 se zyada pack pe 15% discount. Quote ke liye chaipatti.in/bulk'
+- in: I need 150 packs for my office, any bulk price? asap
+  out: Hi {customer_name}, for 50+ packs we offer 15% off. Please fill chaipatti.in/bulk and we will send
+    a quote.
+- in: hi 80 pack chahiye office ke liye, bulk rate kya hai??
+  out: Hi {customer_name}, 50+ pack pe 15% off hai. chaipatti.in/bulk pe form bhar dijiye, quote bhej
+    denge.
+changelog:
+- version: 0.1.0
+  note: mined from 60 conversations

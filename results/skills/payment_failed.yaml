@@ -1,0 +1,70 @@
+kaushal_format: '0.1'
+skill: payment_failed
+title: payment / kat / refund
+version: 0.1.0
+owner: chai_patti
+origin: mined
+trust_rung: 2
+category: sensitive
+sensitive_topics:
+- payment
+- refund
+language:
+- en
+- hi
+- hinglish
+trigger:
+  intents:
+  - payment_failed
+  min_confidence: 0.6
+evidence:
+  learned_from: 223
+  coverage: 0.1059
+  holdout_accuracy: 1.0
+  answer_consistency: 0.924
+  sample_conversation_ids:
+  - chai_patti-20260102-00235
+  - chai_patti-20260621-01405
+  - chai_patti-20260806-01234
+  - chai_patti-20260727-00857
+  - chai_patti-20260924-02130
+  - chai_patti-20260117-02183
+  - chai_patti-20260504-02333
+  - chai_patti-20260713-00802
+  - chai_patti-20260704-01629
+  - chai_patti-20260813-02124
+instructions:
+- Greet the customer by name
+- State the figure 7 exactly as the owner does
+- State the figure 5 exactly as the owner does
+- Reply in the customer's language (en, hi, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+  - make_payment
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+examples:
+- in: bhaiya payment fail hua par paise kat gaye pls
+  out: Hi {customer_name}, sorry. Failed payment bank 5-7 working days me automatic wapas kar deta hai.
+- in: Hi payment fail hua par paise kat gaye 🙏
+  out: Hi {customer_name}, sorry. Failed payment bank 5-7 working days me automatic wapas kar deta hai.
+- in: जी, मुझे ऑर्डर KO-55279 वापस करना है thanks
+  out: 'नमस्ते {customer_name} जी, बिना खुला पैक 7 दिन में वापस हो सकता है। यहाँ अनुरोध करें: chaipatti.in/returns'
+changelog:
+- version: 0.1.0
+  note: mined from 223 conversations

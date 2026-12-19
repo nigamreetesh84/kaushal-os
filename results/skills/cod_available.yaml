@@ -1,0 +1,69 @@
+kaushal_format: '0.1'
+skill: cod_available
+title: cod / available / option
+version: 0.2.0
+owner: chai_patti
+origin: mined
+trust_rung: 1
+category: general
+sensitive_topics: []
+language:
+- en
+- hi
+- hinglish
+trigger:
+  intents:
+  - cod_available
+  min_confidence: 0.6
+evidence:
+  learned_from: 168
+  coverage: 0.0798
+  holdout_accuracy: 1.0
+  answer_consistency: 0.946
+  sample_conversation_ids:
+  - chai_patti-20260810-02091
+  - chai_patti-20260107-00936
+  - chai_patti-20260707-00966
+  - chai_patti-20260514-01911
+  - chai_patti-20260224-01442
+  - chai_patti-20260921-00737
+  - chai_patti-20260218-01830
+  - chai_patti-20260518-02055
+  - chai_patti-20260629-02101
+  - chai_patti-20260302-00393
+instructions:
+- Greet the customer by name
+- State the figure 30 exactly as the owner does
+- Reply in the customer's language (en, hi, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: indore me cod availble hai? asap
+  out: Hi {customer_name}, haan COD available hai, Rs 30 COD fee lagti hai.
+- in: cod option for lucknow???
+  out: Hello {customer_name}! Cash on delivery is available; there is an extra Rs 30 COD fee.
+- in: COD मिलेगा क्या? asap
+  out: नमस्ते {customer_name} जी, हाँ, COD उपलब्ध है, Rs 30 COD शुल्क लगता है।
+changelog:
+- version: 0.1.0
+  note: mined from 168 conversations
+- version: 0.2.0
+  note: replace 499 -> 599 (from 3 owner corrections)

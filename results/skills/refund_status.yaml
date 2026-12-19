@@ -1,0 +1,68 @@
+kaushal_format: '0.1'
+skill: refund_status
+title: refund / status / odrer
+version: 0.1.0
+owner: chai_patti
+origin: mined
+trust_rung: 0
+category: sensitive
+sensitive_topics:
+- refund
+language:
+- en
+- hi
+trigger:
+  intents:
+  - refund_status
+  min_confidence: 0.6
+evidence:
+  learned_from: 15
+  coverage: 0.3261
+  holdout_accuracy: 0.333
+  answer_consistency: 0.867
+  sample_conversation_ids:
+  - unknown-41
+  - unknown-32
+  - unknown-19
+  - unknown-17
+  - unknown-14
+  - unknown-29
+  - unknown-23
+  - unknown-15
+  - unknown-37
+  - unknown-36
+instructions:
+- Greet the customer by name
+- State the figure 7 exactly as the owner does
+- State the figure 5 exactly as the owner does
+- Reply in the customer's language (en, hi)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+examples:
+- in: जी, पैसे वापस कब मिलेंगे KO-64170? - <NAME>??
+  out: नमस्ते {customer_name} जी, रिटर्न मिलने के 5-7 कार्य दिवस में रिफंड आपके खाते में आ जाता है।
+- in: refund status for order KO-76383? pls
+  out: Hi {customer_name}, refunds reach the original payment method 5-7 working days after we receive
+    the return.
+- in: जी, पैसे वापस कब मिलेंगे KO-91014? thanks
+  out: नमस्ते {customer_name} जी, रिटर्न मिलने के 5-7 कार्य दिवस में रिफंड आपके खाते में आ जाता है।
+changelog:
+- version: 0.1.0
+  note: proposed from 15 unmatched messages

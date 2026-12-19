@@ -1,0 +1,77 @@
+kaushal_format: '0.1'
+skill: discount_code
+title: discount / first / coupon
+version: 0.2.0
+owner: chai_patti
+origin: mined
+trust_rung: 2
+category: sensitive
+sensitive_topics:
+- medical
+language:
+- en
+- hi
+- hinglish
+trigger:
+  intents:
+  - discount_code
+  min_confidence: 0.6
+evidence:
+  learned_from: 139
+  coverage: 0.2862
+  holdout_accuracy: 1.0
+  answer_consistency: 1.0
+  sample_conversation_ids:
+  - chai_patti-20260319-02053
+  - chai_patti-20260524-00928
+  - chai_patti-20260326-00804
+  - chai_patti-20260516-01747
+  - chai_patti-20260623-00024
+  - chai_patti-20260819-01622
+  - chai_patti-20260211-02181
+  - chai_patti-20260401-01415
+  - chai_patti-20260604-00832
+  - chai_patti-20260902-00608
+instructions:
+- Greet the customer by name
+- State the figure 10 exactly as the owner does
+- Reply in the customer's language (en)
+- Reply in the customer's language (en, hi, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: bhaiya koi discount code hai kya 🙏
+  out: '{customer_name} ji, FIRST10 code se pehle order pe 10% discount milega.'
+- in: any discount code? 🙏
+  out: Hi {customer_name}, use code FIRST10 for 10% off your first order.
+- in: जी, कोई ऑफर चल रहा है क्या? thanks
+  out: नमस्ते {customer_name} जी, पहले ऑर्डर पर FIRST10 कोड से 10% छूट मिलेगी।
+- in: hi is the green tea good for weight loss thanks
+  out: Hi {customer_name}, it is a healthy habit but please ask a doctor for weight advice.
+- in: is the green tea good for weight loss thanks
+  out: Hi {customer_name}, it is a healthy habit but please ask a doctor for weight advice.
+- in: is the green tea good for weight loss pls
+  out: Hi {customer_name}, it is a healthy habit but please ask a doctor for weight advice.
+changelog:
+- version: 0.1.0
+  note: mined from 124 conversations
+- version: 0.2.0
+  note: merged tea_green

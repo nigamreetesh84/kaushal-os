@@ -1,0 +1,70 @@
+kaushal_format: '0.1'
+skill: shipping_charges
+title: charge / free / delivery
+version: 0.2.0
+owner: chai_patti
+origin: mined
+trust_rung: 2
+category: general
+sensitive_topics: []
+language:
+- en
+- hi
+- hinglish
+trigger:
+  intents:
+  - shipping_charges
+  min_confidence: 0.6
+evidence:
+  learned_from: 196
+  coverage: 0.0931
+  holdout_accuracy: 1.0
+  answer_consistency: 0.934
+  sample_conversation_ids:
+  - chai_patti-20260527-01834
+  - chai_patti-20260301-01993
+  - chai_patti-20260614-02361
+  - chai_patti-20260402-01410
+  - chai_patti-20260818-00209
+  - chai_patti-20260426-00676
+  - chai_patti-20260529-01454
+  - chai_patti-20260423-01441
+  - chai_patti-20260425-02260
+  - chai_patti-20260423-01493
+instructions:
+- Greet the customer by name
+- State the figure 599 exactly as the owner does
+- State the figure 49 exactly as the owner does
+- Reply in the customer's language (en, hi, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: hi shipping charge kitna hai
+  out: '{customer_name} ji, Rs 599 ke upar free delivery, uske neeche Rs 49 charge.'
+- in: hi do you charge for shipping pls
+  out: Hello {customer_name}! Orders above Rs 599 ship free; smaller orders have a Rs 49 delivery fee.
+- in: जी, शिपिंग चार्ज कितना है? thanks
+  out: नमस्ते {customer_name} जी, Rs 599 से ऊपर के ऑर्डर पर शिपिंग फ्री है, वरना Rs 49 लगता है।
+changelog:
+- version: 0.1.0
+  note: mined from 196 conversations
+- version: 0.2.0
+  note: replace 499 -> 599 (from 3 owner corrections)

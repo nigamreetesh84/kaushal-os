@@ -1,0 +1,1051 @@
+{
+  "version": "0.1.0",
+  "seed": 7,
+  "data": "synthetic",
+  "llm": "offline",
+  "generated_at": "2026-12-19T11:10:57",
+  "whatsapp_export_parse": {
+    "conversations_written": 300,
+    "threads_parsed": 300,
+    "raw_phone_numbers_left_after_masking": 0
+  },
+  "import": {
+    "threads": 2400,
+    "pairs": 2400,
+    "frozen_for_replay": 200
+  },
+  "mining": {
+    "seconds": 3.85,
+    "proposals": 14,
+    "pairs_mined": 2105,
+    "angry_chats_kept_for_humans": 95,
+    "pairs": 2105,
+    "clusters": 14,
+    "coverage_clustered": 0.9292,
+    "coverage_known_intents": 0.9574,
+    "long_tail_left_unclustered": 0.75,
+    "purity": 0.931,
+    "adjusted_rand_index": 0.766,
+    "intents_found": [
+      "bulk_order",
+      "cancel_order",
+      "cod_available",
+      "delivery_time",
+      "discount_code",
+      "long_tail",
+      "order_status",
+      "payment_failed",
+      "product_query",
+      "return_request",
+      "shipping_charges"
+    ],
+    "intents_missed": [
+      "refund_status"
+    ],
+    "clusters_per_intent": {
+      "bulk_order": 1,
+      "cancel_order": 1,
+      "cod_available": 1,
+      "delivery_time": 1,
+      "discount_code": 1,
+      "long_tail": 1,
+      "order_status": 4,
+      "payment_failed": 1,
+      "product_query": 1,
+      "return_request": 1,
+      "shipping_charges": 1
+    },
+    "intent_recall": {
+      "bulk_order": 0.844,
+      "cancel_order": 0.994,
+      "cod_available": 0.941,
+      "delivery_time": 1.0,
+      "discount_code": 0.844,
+      "long_tail": 0.155,
+      "order_status": 0.989,
+      "payment_failed": 1.0,
+      "product_query": 0.968,
+      "refund_status": 0.0,
+      "return_request": 0.865,
+      "shipping_charges": 0.966
+    },
+    "proposed_skills": [
+      {
+        "skill": "order_status",
+        "learned_from": 287,
+        "coverage": 0.1363,
+        "answer_consistency": 0.969,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en",
+          "hi",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "time_deliver",
+        "learned_from": 227,
+        "coverage": 0.1078,
+        "answer_consistency": 1.0,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en",
+          "hi",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "payment_kat",
+        "learned_from": 223,
+        "coverage": 0.1059,
+        "answer_consistency": 0.924,
+        "holdout_accuracy": 1.0,
+        "category": "sensitive",
+        "languages": [
+          "en",
+          "hi",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "charge_free",
+        "learned_from": 196,
+        "coverage": 0.0931,
+        "answer_consistency": 0.934,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en",
+          "hi",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "caffeine_chai",
+        "learned_from": 189,
+        "coverage": 0.0898,
+        "answer_consistency": 0.947,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en",
+          "hi",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "cod_available",
+        "learned_from": 168,
+        "coverage": 0.0798,
+        "answer_consistency": 0.946,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en",
+          "hi",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "cancel_order",
+        "learned_from": 156,
+        "coverage": 0.0741,
+        "answer_consistency": 0.878,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en",
+          "hi",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "return_policy",
+        "learned_from": 128,
+        "coverage": 0.0608,
+        "answer_consistency": 1.0,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "discount_first",
+        "learned_from": 124,
+        "coverage": 0.0589,
+        "answer_consistency": 1.0,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en",
+          "hi",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "order_kiya",
+        "learned_from": 88,
+        "coverage": 0.0418,
+        "answer_consistency": 1.0,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "track_come",
+        "learned_from": 70,
+        "coverage": 0.0333,
+        "answer_consistency": 1.0,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en"
+        ]
+      },
+      {
+        "skill": "bulk_packs",
+        "learned_from": 60,
+        "coverage": 0.0285,
+        "answer_consistency": 0.9,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en",
+          "hinglish"
+        ]
+      },
+      {
+        "skill": "skill_0",
+        "learned_from": 27,
+        "coverage": 0.0128,
+        "answer_consistency": 1.0,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "hi"
+        ]
+      },
+      {
+        "skill": "amazon_hiring",
+        "learned_from": 13,
+        "coverage": 0.0062,
+        "answer_consistency": 1.0,
+        "holdout_accuracy": 1.0,
+        "category": "general",
+        "languages": [
+          "en"
+        ]
+      }
+    ],
+    "proposals_failing_validation": []
+  },
+  "owner_review": {
+    "merged": [
+      "order_kiya -> order_status",
+      "track_come -> order_status",
+      "skill_0 -> order_status"
+    ],
+    "rejected": [
+      "amazon_hiring"
+    ],
+    "approved": [
+      "bulk_order",
+      "product_query",
+      "cancel_order",
+      "shipping_charges",
+      "cod_available",
+      "discount_code",
+      "order_status",
+      "payment_failed",
+      "return_request",
+      "delivery_time"
+    ],
+    "renamed": [
+      "bulk_packs -> bulk_order",
+      "caffeine_chai -> product_query",
+      "charge_free -> shipping_charges",
+      "discount_first -> discount_code",
+      "payment_kat -> payment_failed",
+      "return_policy -> return_request",
+      "time_deliver -> delivery_time"
+    ]
+  },
+  "replay_before_live": {
+    "frozen_chats": 200,
+    "answered": 174,
+    "escalated": 13,
+    "unknown": 13,
+    "answered_share": 0.87,
+    "accuracy_on_answered": 0.9943,
+    "small_path_share": 0.9425,
+    "per_skill": {
+      "bulk_order": {
+        "n": 10,
+        "accuracy": 1.0
+      },
+      "cancel_order": {
+        "n": 12,
+        "accuracy": 1.0
+      },
+      "cod_available": {
+        "n": 17,
+        "accuracy": 0.941
+      },
+      "delivery_time": {
+        "n": 20,
+        "accuracy": 1.0
+      },
+      "discount_code": {
+        "n": 16,
+        "accuracy": 1.0
+      },
+      "order_status": {
+        "n": 33,
+        "accuracy": 1.0
+      },
+      "payment_failed": {
+        "n": 16,
+        "accuracy": 1.0
+      },
+      "product_query": {
+        "n": 17,
+        "accuracy": 1.0
+      },
+      "return_request": {
+        "n": 14,
+        "accuracy": 1.0
+      },
+      "shipping_charges": {
+        "n": 19,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "skill_report": {
+    "tenant": "chai_patti",
+    "history_chats": 2400,
+    "from": "2026-01-01T08:42:54.005751",
+    "to": "2026-09-27T18:26:52.951393",
+    "assumed_minutes_per_reply": 2.0,
+    "top_questions": [
+      {
+        "skill": "order_status",
+        "title": "order / status / kaha",
+        "status": "approved",
+        "rung": 0,
+        "chats": 472,
+        "coverage": 0.2242,
+        "hours": 15.7,
+        "sensitive": false,
+        "example": "hi whree is my order ko-67200 - <NAME>"
+      },
+      {
+        "skill": "delivery_time",
+        "title": "time / deliver / delivery",
+        "status": "approved",
+        "rung": 0,
+        "chats": 227,
+        "coverage": 0.1078,
+        "hours": 7.6,
+        "sensitive": false,
+        "example": "delivery time to Mysuru?"
+      },
+      {
+        "skill": "payment_failed",
+        "title": "payment / kat / refund",
+        "status": "approved",
+        "rung": 0,
+        "chats": 223,
+        "coverage": 0.1059,
+        "hours": 7.4,
+        "sensitive": true,
+        "example": "bhaiya payment fail hua par paise kat gaye pls"
+      },
+      {
+        "skill": "shipping_charges",
+        "title": "charge / free / delivery",
+        "status": "approved",
+        "rung": 0,
+        "chats": 196,
+        "coverage": 0.0931,
+        "hours": 6.5,
+        "sensitive": false,
+        "example": "hi shipping charge kitna hai"
+      },
+      {
+        "skill": "product_query",
+        "title": "caffeine / chai / pack",
+        "status": "approved",
+        "rung": 0,
+        "chats": 189,
+        "coverage": 0.0898,
+        "hours": 6.3,
+        "sensitive": false,
+        "example": "Hi green tea me caffeine hai kya pls"
+      },
+      {
+        "skill": "cod_available",
+        "title": "cod / available / option",
+        "status": "approved",
+        "rung": 0,
+        "chats": 168,
+        "coverage": 0.0798,
+        "hours": 5.6,
+        "sensitive": false,
+        "example": "indore me cod availble hai? asap"
+      },
+      {
+        "skill": "cancel_order",
+        "title": "cancel / order / mistake",
+        "status": "approved",
+        "rung": 0,
+        "chats": 156,
+        "coverage": 0.0741,
+        "hours": 5.2,
+        "sensitive": false,
+        "example": "order cancel ho satka hai kya KO-72687"
+      },
+      {
+        "skill": "return_request",
+        "title": "return / policy / flavour",
+        "status": "approved",
+        "rung": 0,
+        "chats": 128,
+        "coverage": 0.0608,
+        "hours": 4.3,
+        "sensitive": false,
+        "example": "return kaies kare 🙏"
+      },
+      {
+        "skill": "discount_code",
+        "title": "discount / first / coupon",
+        "status": "approved",
+        "rung": 0,
+        "chats": 124,
+        "coverage": 0.0589,
+        "hours": 4.1,
+        "sensitive": false,
+        "example": "bhaiya koi discount code hai kya 🙏"
+      },
+      {
+        "skill": "bulk_order",
+        "title": "bulk / packs / rate",
+        "status": "approved",
+        "rung": 0,
+        "chats": 60,
+        "coverage": 0.0285,
+        "hours": 2.0,
+        "sensitive": false,
+        "example": "hello ji 200 pack chahiye office ke liye, bulk rate kya hai 🙏"
+      }
+    ],
+    "covered_share": 0.923
+  },
+  "live": {
+    "messages": 3000,
+    "routing_accuracy_on_routed_known_intents": 0.9179,
+    "known_intent_messages_routed": 0.9705,
+    "known_intent_messages_left_to_owner": 0.0295,
+    "one_off_questions_left_to_owner": 0.7213,
+    "angry_messages": 128,
+    "angry_escalated": 1.0,
+    "calm_messages_flagged_angry": 0,
+    "escalated_by_topic_rule": 9,
+    "rung_changes": [
+      {
+        "i": 253,
+        "skill": "order_status",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 100% over 50"
+      },
+      {
+        "i": 506,
+        "skill": "payment_failed",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 100% over 50"
+      },
+      {
+        "i": 512,
+        "skill": "delivery_time",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 100% over 50"
+      },
+      {
+        "i": 532,
+        "skill": "product_query",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 96% over 50"
+      },
+      {
+        "i": 541,
+        "skill": "cod_available",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 98% over 50"
+      },
+      {
+        "i": 607,
+        "skill": "shipping_charges",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 100% over 50"
+      },
+      {
+        "i": 685,
+        "skill": "order_status",
+        "from": 1,
+        "to": 2,
+        "reason": "sent with no or minor edits 100% over 100"
+      },
+      {
+        "i": 689,
+        "skill": "discount_code",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 100% over 50"
+      },
+      {
+        "i": 723,
+        "skill": "cancel_order",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 100% over 50"
+      },
+      {
+        "i": 816,
+        "skill": "return_request",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 96% over 50"
+      },
+      {
+        "i": 1511,
+        "skill": "discount_code",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 100% over 50"
+      },
+      {
+        "i": 1595,
+        "skill": "payment_failed",
+        "from": 1,
+        "to": 2,
+        "reason": "sent with no or minor edits 100% over 100"
+      },
+      {
+        "i": 1598,
+        "skill": "shipping_charges",
+        "from": 1,
+        "to": 2,
+        "reason": "sent with no or minor edits 97% over 100"
+      },
+      {
+        "i": 1619,
+        "skill": "product_query",
+        "from": 1,
+        "to": 2,
+        "reason": "sent with no or minor edits 96% over 100"
+      },
+      {
+        "i": 1665,
+        "skill": "delivery_time",
+        "from": 1,
+        "to": 2,
+        "reason": "sent with no or minor edits 100% over 100"
+      },
+      {
+        "i": 1776,
+        "skill": "order_status",
+        "from": 2,
+        "to": 3,
+        "reason": "approved unchanged 98% over 200, no complaints"
+      },
+      {
+        "i": 1899,
+        "skill": "bulk_order",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 98% over 50"
+      },
+      {
+        "i": 2206,
+        "skill": "gift_wrap",
+        "from": 0,
+        "to": 1,
+        "reason": "shadow acceptance 100% over 50"
+      },
+      {
+        "i": 2388,
+        "skill": "cancel_order",
+        "from": 1,
+        "to": 2,
+        "reason": "sent with no or minor edits 100% over 100"
+      },
+      {
+        "i": 2439,
+        "skill": "return_request",
+        "from": 1,
+        "to": 2,
+        "reason": "sent with no or minor edits 95% over 100"
+      },
+      {
+        "i": 2667,
+        "skill": "discount_code",
+        "from": 1,
+        "to": 2,
+        "reason": "sent with no or minor edits 100% over 100"
+      }
+    ],
+    "diffs": [
+      {
+        "i": 1222,
+        "diff_id": 1,
+        "skill": "shipping_charges",
+        "status": "blocked",
+        "description": "replace 499 -> 599 (from 3 owner corrections)",
+        "replay_before": 1.0,
+        "replay_after": 0.0,
+        "replay_n": 19
+      },
+      {
+        "i": 1222,
+        "diff_id": 1,
+        "status": "overridden by owner as policy change"
+      },
+      {
+        "i": 1522,
+        "diff_id": 2,
+        "skill": "cod_available",
+        "status": "shipped",
+        "description": "replace 499 -> 599 (from 3 owner corrections)",
+        "replay_before": 0.9412,
+        "replay_after": 0.9412,
+        "replay_n": 17
+      }
+    ],
+    "complaints": [],
+    "audits": [
+      {
+        "i": 2527,
+        "skill": "order_status",
+        "acceptance": 1.0,
+        "demoted": false
+      }
+    ],
+    "skills_from_unknowns": [
+      {
+        "i": 749,
+        "skill": "tea_delivery",
+        "learned_from": 23,
+        "decision": "rejected (mixed one-off questions; mostly long_tail)"
+      },
+      {
+        "i": 749,
+        "skill": "refund_status",
+        "learned_from": 15,
+        "decision": "approved"
+      },
+      {
+        "i": 999,
+        "skill": "gift_wrap",
+        "learned_from": 16,
+        "decision": "approved"
+      },
+      {
+        "i": 1249,
+        "skill": "gift_refund",
+        "learned_from": 16,
+        "decision": "merged into gift_wrap"
+      },
+      {
+        "i": 1249,
+        "skill": "tea_green",
+        "learned_from": 15,
+        "decision": "merged into discount_code"
+      },
+      {
+        "i": 1999,
+        "skill": "physical_store",
+        "learned_from": 24,
+        "decision": "rejected (mixed one-off questions; mostly long_tail)"
+      },
+      {
+        "i": 1999,
+        "skill": "loyalty_use",
+        "learned_from": 16,
+        "decision": "rejected (mixed one-off questions; mostly long_tail)"
+      },
+      {
+        "i": 1999,
+        "skill": "number_call",
+        "learned_from": 15,
+        "decision": "merged into gift_wrap"
+      },
+      {
+        "i": 1999,
+        "skill": "visit_factory",
+        "learned_from": 8,
+        "decision": "rejected (mixed one-off questions; mostly long_tail)"
+      },
+      {
+        "i": 2249,
+        "skill": "order_franchise",
+        "learned_from": 25,
+        "decision": "rejected (mixed one-off questions; mostly long_tail)"
+      },
+      {
+        "i": 2249,
+        "skill": "amazon_hiring_new",
+        "learned_from": 8,
+        "decision": "rejected (mixed one-off questions; mostly long_tail)"
+      }
+    ],
+    "seconds": 42.2,
+    "cost_and_paths": {
+      "messages": 3000,
+      "actions": {
+        "shadow": 583,
+        "unknown": 169,
+        "escalated": 137,
+        "draft": 1108,
+        "approve": 835,
+        "auto_sent": 168
+      },
+      "paths": {
+        "small": 2536,
+        "unknown": 177,
+        "large": 287
+      },
+      "large_model_share": 0.0957,
+      "large_or_unknown_share": 0.1547,
+      "model_cost_inr_total": 477.06,
+      "model_cost_inr_per_chat": 0.159
+    }
+  },
+  "replay_after_live": {
+    "frozen_chats": 181,
+    "answered": 161,
+    "escalated": 12,
+    "unknown": 8,
+    "answered_share": 0.8895,
+    "accuracy_on_answered": 0.9938,
+    "small_path_share": 0.9193,
+    "per_skill": {
+      "bulk_order": {
+        "n": 10,
+        "accuracy": 1.0
+      },
+      "cancel_order": {
+        "n": 12,
+        "accuracy": 1.0
+      },
+      "cod_available": {
+        "n": 17,
+        "accuracy": 0.941
+      },
+      "delivery_time": {
+        "n": 20,
+        "accuracy": 1.0
+      },
+      "discount_code": {
+        "n": 18,
+        "accuracy": 1.0
+      },
+      "order_status": {
+        "n": 33,
+        "accuracy": 1.0
+      },
+      "payment_failed": {
+        "n": 16,
+        "accuracy": 1.0
+      },
+      "product_query": {
+        "n": 17,
+        "accuracy": 1.0
+      },
+      "refund_status": {
+        "n": 4,
+        "accuracy": 1.0
+      },
+      "return_request": {
+        "n": 14,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "rollback_check": {
+    "skill": "cod_available",
+    "rolled_back_to": "0.1.0",
+    "then_restored": "0.2.0"
+  },
+  "marketplace_import": {
+    "skill": "courier_delay",
+    "rung": 0,
+    "status": "proposed",
+    "origin": "marketplace"
+  },
+  "final_skills": [
+    {
+      "skill": "amazon_hiring",
+      "status": "rejected",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": false
+    },
+    {
+      "skill": "amazon_hiring_new",
+      "status": "rejected",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": false
+    },
+    {
+      "skill": "bulk_order",
+      "status": "approved",
+      "version": "0.1.0",
+      "rung": 1,
+      "sensitive": false
+    },
+    {
+      "skill": "cancel_order",
+      "status": "approved",
+      "version": "0.1.0",
+      "rung": 2,
+      "sensitive": false
+    },
+    {
+      "skill": "cod_available",
+      "status": "approved",
+      "version": "0.2.0",
+      "rung": 1,
+      "sensitive": false
+    },
+    {
+      "skill": "courier_delay",
+      "status": "proposed",
+      "version": "1.0.0",
+      "rung": 0,
+      "sensitive": false
+    },
+    {
+      "skill": "delivery_time",
+      "status": "approved",
+      "version": "0.1.0",
+      "rung": 2,
+      "sensitive": false
+    },
+    {
+      "skill": "discount_code",
+      "status": "approved",
+      "version": "0.2.0",
+      "rung": 2,
+      "sensitive": true
+    },
+    {
+      "skill": "gift_refund",
+      "status": "merged",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": true
+    },
+    {
+      "skill": "gift_wrap",
+      "status": "approved",
+      "version": "0.3.0",
+      "rung": 1,
+      "sensitive": true
+    },
+    {
+      "skill": "loyalty_use",
+      "status": "rejected",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": false
+    },
+    {
+      "skill": "number_call",
+      "status": "merged",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": true
+    },
+    {
+      "skill": "order_franchise",
+      "status": "rejected",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": true
+    },
+    {
+      "skill": "order_kiya",
+      "status": "merged",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": false
+    },
+    {
+      "skill": "order_status",
+      "status": "approved",
+      "version": "0.4.0",
+      "rung": 3,
+      "sensitive": false
+    },
+    {
+      "skill": "payment_failed",
+      "status": "approved",
+      "version": "0.1.0",
+      "rung": 2,
+      "sensitive": true
+    },
+    {
+      "skill": "physical_store",
+      "status": "rejected",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": false
+    },
+    {
+      "skill": "product_query",
+      "status": "approved",
+      "version": "0.1.0",
+      "rung": 2,
+      "sensitive": false
+    },
+    {
+      "skill": "refund_status",
+      "status": "approved",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": true
+    },
+    {
+      "skill": "return_request",
+      "status": "approved",
+      "version": "0.1.0",
+      "rung": 2,
+      "sensitive": false
+    },
+    {
+      "skill": "shipping_charges",
+      "status": "approved",
+      "version": "0.2.0",
+      "rung": 2,
+      "sensitive": false
+    },
+    {
+      "skill": "skill_0",
+      "status": "merged",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": false
+    },
+    {
+      "skill": "tea_delivery",
+      "status": "rejected",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": false
+    },
+    {
+      "skill": "tea_green",
+      "status": "merged",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": true
+    },
+    {
+      "skill": "track_come",
+      "status": "merged",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": false
+    },
+    {
+      "skill": "visit_factory",
+      "status": "rejected",
+      "version": "0.1.0",
+      "rung": 0,
+      "sensitive": false
+    }
+  ],
+  "pii_check": {
+    "raw_customer_phone_numbers_found_in_db": 0,
+    "phone_numbers_checked": 5400,
+    "full_names_found_in_db": 0,
+    "full_name_combinations_checked": 330,
+    "first_names_found_in_db": [],
+    "regex_pii_hits_in_db": 0
+  },
+  "second_vertical_coaching": {
+    "pairs": 750,
+    "proposals": 9,
+    "purity": 0.9893,
+    "coverage_known_intents": 0.9157,
+    "intents_found": [
+      "admission_process",
+      "batch_timing",
+      "demo_class",
+      "fee_refund",
+      "fee_structure",
+      "online_classes",
+      "scholarship",
+      "study_material"
+    ],
+    "intents_missed": [],
+    "adjusted_rand_index": 0.9665,
+    "replay": {
+      "frozen_chats": 150,
+      "answered": 138,
+      "escalated": 0,
+      "unknown": 12,
+      "answered_share": 0.92,
+      "accuracy_on_answered": 1.0,
+      "small_path_share": 0.9855,
+      "per_skill": {
+        "admission_process": {
+          "n": 19,
+          "accuracy": 1.0
+        },
+        "batch_timing": {
+          "n": 34,
+          "accuracy": 1.0
+        },
+        "demo_class": {
+          "n": 21,
+          "accuracy": 1.0
+        },
+        "fee_refund": {
+          "n": 11,
+          "accuracy": 1.0
+        },
+        "fee_structure": {
+          "n": 27,
+          "accuracy": 1.0
+        },
+        "online_classes": {
+          "n": 13,
+          "accuracy": 1.0
+        },
+        "scholarship": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "study_material": {
+          "n": 10,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "seconds_total": 82.7
+}

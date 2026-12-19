@@ -1,0 +1,94 @@
+kaushal_format: '0.1'
+skill: gift_wrap
+title: gift / diwali / message
+version: 0.3.0
+owner: chai_patti
+origin: mined
+trust_rung: 1
+category: sensitive
+sensitive_topics:
+- payment
+- refund
+language:
+- en
+- hi
+- hinglish
+trigger:
+  intents:
+  - gift_wrap
+  min_confidence: 0.6
+evidence:
+  learned_from: 47
+  coverage: 0.7128
+  answer_consistency: 1.0
+  sample_conversation_ids:
+  - unknown-86
+  - unknown-72
+  - unknown-84
+  - unknown-81
+  - unknown-76
+  - unknown-73
+  - unknown-56
+  - unknown-90
+  - unknown-57
+  - unknown-80
+instructions:
+- Greet the customer by name
+- State the figure 40 exactly as the owner does
+- Share the link chaipatti.in/diwali
+- State the figure 5 exactly as the owner does
+- State the figure 7 exactly as the owner does
+- Reply in the customer's language (hi)
+- Reply in the customer's language (en, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: Hello, can I add a diwali gift message?
+  out: Hi {customer_name}, yes! Diwali gift wrap with a message card is Rs 40 extra. Select it at checkout
+    on chaipatti.in/diwali
+- in: gift message daal sakte hai kya diwali ke liye 🙏
+  out: 'Hi {customer_name}, haan! Diwali gift wrap aur message card Rs 40 extra hai. Checkout pe select
+    karein: chaipatti.in/diwali'
+- in: hi team, can I add a diwali gift message pls
+  out: Hi {customer_name}, yes! Diwali gift wrap with a message card is Rs 40 extra. Select it at checkout
+    on chaipatti.in/diwali
+- in: Hi refund status for order KO-87923? asap
+  out: Hello {customer_name}! Once the return reaches us, the refund takes 5-7 working days to show in
+    your account.
+- in: namaste, diwlai gift box hai kya pls
+  out: 'Hi {customer_name}, haan! Diwali gift wrap aur message card Rs 40 extra hai. Checkout pe select
+    karein: chaipatti.in/diwali'
+- in: Hi refund status for order KO-72978? - <NAME>?
+  out: Hi {customer_name}, refunds reach the original payment method 5-7 working days after we receive
+    the return.
+- in: क्या दिवाली गिफ्ट रैपिंग मिलेगी?
+  out: नमस्ते {customer_name} जी, हाँ! दिवाली गिफ्ट रैप और संदेश कार्ड Rs 40 अतिरिक्त है। chaipatti.in/diwali
+- in: क्या दिवाली गिफ्ट रैपिंग मिलेगी? 🙏
+  out: नमस्ते {customer_name} जी, हाँ! दिवाली गिफ्ट रैप और संदेश कार्ड Rs 40 अतिरिक्त है। chaipatti.in/diwali
+- in: क्या दिवाली गिफ्ट रैपिंग मिलेगी??
+  out: नमस्ते {customer_name} जी, हाँ! दिवाली गिफ्ट रैप और संदेश कार्ड Rs 40 अतिरिक्त है। chaipatti.in/diwali
+changelog:
+- version: 0.1.0
+  note: proposed from 16 unmatched messages
+- version: 0.2.0
+  note: merged gift_refund
+- version: 0.3.0
+  note: merged number_call

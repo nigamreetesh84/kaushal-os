@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaushal OS · owner dashboard (prototype)</title>
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e4e2da; --accent:#1f6f5c;
+          --warn:#a15c00; --bad:#a3262a; --chip:#eef3f1; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151514; --card:#1f1f1d; --ink:#eceae4; --muted:#a19f97; --line:#34332f; --accent:#5fc3a6;
+            --warn:#e0a04a; --bad:#ec7a7d; --chip:#253330; } }
+  * { box-sizing:border-box } body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink) }
+  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 14px; z-index:2 }
+  header h1 { font-size:17px; margin:0 0 6px } header small { color:var(--muted) }
+  nav { display:flex; gap:6px; overflow-x:auto } nav button { flex:none }
+  main { padding:12px; max-width:860px; margin:auto }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px;
+           padding:6px 12px; cursor:pointer } button.on, button.primary { background:var(--accent); color:#fff; border-color:var(--accent) }
+  button.danger { color:var(--bad) }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; margin:10px 0 }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+  .muted { color:var(--muted); font-size:13px } .chip { background:var(--chip); border-radius:999px; padding:2px 8px; font-size:12px }
+  .rung { font-weight:600 } .sens { color:var(--warn) } .err { color:var(--bad) }
+  textarea, input, select { font:inherit; width:100%; border:1px solid var(--line); border-radius:8px; padding:8px; background:var(--card); color:var(--ink) }
+  textarea { min-height:90px } pre { white-space:pre-wrap; font-size:12px; overflow:auto; max-height:360px }
+  .ladder { display:flex; gap:3px } .ladder span { flex:1; height:6px; border-radius:3px; background:var(--line) }
+  .ladder span.on { background:var(--accent) } table { width:100%; border-collapse:collapse; font-size:13px }
+  td, th { text-align:left; padding:4px; border-bottom:1px solid var(--line) }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kaushal OS <small>prototype · synthetic or your own exported chats</small></h1>
+  <div class="row" style="margin-bottom:6px">
+    <label class="muted">Business</label>
+    <input id="tenant" value="chai_patti" style="width:160px">
+    <button onclick="load()">Open</button>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main id="view"></main>
+<script>
+const TABS = ["Report", "Skills", "Inbox", "Try a message", "Learning", "Audit", "Import"];
+const RUNGS = ["Shadow", "Draft", "Approve-to-send", "Auto within limits"];
+let tab = "Report";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const T = () => encodeURIComponent($("#tenant").value.trim());
+async function api(path, opts = {}) {
+  const r = await fetch(path, {headers: {"Content-Type": "application/json"}, ...opts});
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || r.statusText);
+  return body;
+}
+const post = (p, b) => api(p, {method: "POST", body: JSON.stringify(b || {})});
+function ladder(r) { return `<div class="ladder" title="${esc(RUNGS[r])}">${[0,1,2,3].map(i => `<span class="${i <= r ? "on" : ""}"></span>`).join("")}</div>`; }
+function tabs() { $("#tabs").innerHTML = TABS.map(t => `<button class="${t === tab ? "on" : ""}" onclick="go('${t}')">${t}</button>`).join(""); }
+function go(t) { tab = t; tabs(); load(); }
+async function guarded(fn) { try { await fn(); } catch (e) { $("#view").insertAdjacentHTML("afterbegin", `<div class="card err">${esc(e.message)}</div>`); } }
+
+async function load() { tabs(); const v = $("#view"); v.innerHTML = "<p class='muted'>Loading…</p>"; await guarded(VIEWS[tab]); }
+
+const VIEWS = {
+  async "Report"() {
+    const r = await api(`/api/tenants/${T()}/report`);
+    const s = r.serving;
+    $("#view").innerHTML = `
+      <div class="card"><b>${r.history_chats} past chats</b> <span class="muted">${esc((r.from||"").slice(0,10))} to ${esc((r.to||"").slice(0,10))}</span>
+      <p>Your repeated questions cover <b>${Math.round(r.covered_share*100)}%</b> of chats. At ${r.assumed_minutes_per_reply} min a reply that is about
+      <b>${r.top_questions.reduce((a,q)=>a+q.hours,0).toFixed(0)} hours</b> of typing.</p></div>
+      <div class="card"><b>Live so far</b><p class="muted">${s.messages} messages · cheap path for ${(100-100*s.large_or_unknown_share).toFixed(0)}% ·
+      est. model cost Rs ${s.model_cost_inr_per_chat} per chat (estimate)</p></div>
+      ${r.top_questions.map(q => `<div class="card"><div class="row"><b>${esc(q.skill)}</b><span class="chip">${esc(q.status)}</span>
+        ${q.sensitive ? "<span class='chip sens'>sensitive</span>" : ""}</div>
+        <div class="muted">“${esc(q.example)}”</div><div class="muted">${q.chats} chats · ${(q.coverage*100).toFixed(1)}% of volume · ${q.hours} h</div>${ladder(q.rung)}</div>`).join("")}`;
+  },
+  async "Skills"() {
+    const list = await api(`/api/tenants/${T()}/skills`);
+    $("#view").innerHTML = list.map(s => `<div class="card">
+      <div class="row"><b>${esc(s.skill)}</b><span class="chip">${esc(s.status)}</span><span class="chip">v${esc(s.version)}</span>
+      <span class="rung">${esc(RUNGS[s.rung])}</span>${s.category === "sensitive" ? "<span class='chip sens'>sensitive · max rung 2</span>" : ""}</div>
+      ${ladder(s.rung)}
+      <div class="muted">Learned from ${s.evidence.learned_from} chats · ${(s.evidence.coverage*100).toFixed(1)}% of volume ·
+      same answer in ${s.evidence.answer_consistency == null ? "?" : Math.round(s.evidence.answer_consistency*100)+"%"} · ${esc(s.languages.join(", "))}</div>
+      <div class="muted">“${esc(s.example)}”</div>
+      <div class="row" style="margin-top:8px">
+        ${s.status === "proposed" ? `<button class="primary" onclick="act('${esc(s.skill)}','approve')">Approve</button><button onclick="act('${esc(s.skill)}','reject')">Reject</button>` : ""}
+        <button onclick="detail('${esc(s.skill)}')">Open</button></div><div id="d-${esc(s.skill)}"></div></div>`).join("") || "<p>No skills yet. Use Import.</p>";
+  },
+  async "Inbox"() {
+    const rows = await api(`/api/tenants/${T()}/inbox`);
+    $("#view").innerHTML = rows.map(d => `<div class="card">
+      <div class="row"><span class="chip">${esc(d.status)}</span>${d.skill ? `<b>${esc(d.skill)}</b> <span class="muted">v${esc(d.version)} · conf ${d.confidence} · ${esc(d.path)} model</span>` : "<b>No skill matched</b>"}</div>
+      <p>💬 ${esc(d.message)}</p>
+      <textarea id="t-${d.id}">${esc(d.draft)}</textarea>
+      <div class="muted">Evidence: ${esc((d.evidence.samples||[]).join(", ") || "none")}${d.evidence.mentions && d.evidence.mentions.length ? " · flagged: " + esc(d.evidence.mentions.join(", ")) : ""}${d.evidence.angry ? " · angry" : ""}</div>
+      <div class="row" style="margin-top:8px"><button class="primary" onclick="send(${d.id})">Send</button>
+      <label class="row muted"><input type="checkbox" id="r-${d.id}" style="width:auto"> make this a rule</label></div></div>`).join("") || "<p>Nothing waiting for you.</p>";
+  },
+  async "Try a message"() {
+    $("#view").innerHTML = `<div class="card"><p class="muted">Simulate an incoming WhatsApp message.</p>
+      <input id="cname" placeholder="Customer name (optional)" style="margin-bottom:6px">
+      <textarea id="msg" placeholder="bhai mera order kab aayega? KO-2231"></textarea>
+      <div class="row" style="margin-top:8px"><button class="primary" onclick="tryMsg()">Route it</button></div></div><div id="out"></div>`;
+  },
+  async "Learning"() {
+    const d = await api(`/api/tenants/${T()}/diffs`);
+    $("#view").innerHTML = `<div class="card muted">A skill changes only after 3 similar edits or a “make this a rule” tap, and only ships if replaying frozen past chats does not lose accuracy.</div>` +
+      (d.map(x => `<div class="card"><div class="row"><b>${esc(x.skill)}</b><span class="chip">${esc(x.status)}</span><span class="muted">v${esc(x.from_version)} → v${esc(x.to_version)}</span></div>
+      <p>${esc(x.description)}</p><div class="muted">Replay on ${x.replay_n} past chats: ${x.replay_before} → ${x.replay_after}</div>
+      ${["blocked","needs_owner"].includes(x.status) ? `<button onclick="override(${x.id})">This is a deliberate policy change, ship it</button>` : ""}</div>`).join("") || "<p>No skill changes yet.</p>") +
+      `<div class="row"><button onclick="replay()">Run replay now</button><button onclick="mineUnknowns()">Turn repeated unknown questions into skills</button></div><div id="out"></div>`;
+  },
+  async "Audit"() {
+    const rows = await api(`/api/tenants/${T()}/audit?limit=150`);
+    $("#view").innerHTML = `<div class="card"><table><tr><th>time</th><th>event</th><th>skill</th><th>rung</th><th>conf</th><th>action</th><th>Rs</th></tr>` +
+      rows.map(r => `<tr><td>${esc((r.ts||"").slice(5,16))}</td><td>${esc(r.kind)}</td><td>${esc(r.skill)}${r.version ? " v"+esc(r.version) : ""}</td><td>${r.rung ?? ""}</td><td>${r.confidence ?? ""}</td><td>${esc(r.action)}</td><td>${r.cost_inr || ""}</td></tr>`).join("") + "</table></div>";
+  },
+  async "Import"() {
+    $("#view").innerHTML = `<div class="card"><b>Your WhatsApp history</b><p class="muted">In WhatsApp: open a chat → ⋮ → More → Export chat → Without media. Phone numbers, emails, UPI IDs and names are masked before anything is stored.</p>
+      <input id="biz" placeholder="Your business name exactly as it appears in the export" style="margin-bottom:6px"><input type="file" id="file" accept=".txt,.jsonl">
+      <div class="row" style="margin-top:8px"><button class="primary" onclick="upload()">Import</button><button onclick="mine()">Find skills</button></div></div>
+      <div class="card"><b>Try with synthetic data</b><p class="muted">Loads invented chats for a tea brand or a coaching class and proposes skills.</p>
+      <div class="row"><select id="vert" style="width:auto"><option value="d2c">D2C tea brand</option><option value="coaching">Coaching institute</option></select>
+      <button onclick="seed()">Load and mine</button></div></div>
+      <div class="card"><b>Marketplace skill</b><p class="muted">Paste a Kaushal Skill YAML. It arrives at rung 0 (shadow).</p><textarea id="mkt"></textarea>
+      <div class="row" style="margin-top:8px"><button onclick="validateY()">Validate</button><button onclick="mkt()">Import</button></div></div><div id="out"></div>`;
+  },
+};
+
+async function act(name, what) { await guarded(async () => { await post(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}/${what}`); load(); }); }
+async function detail(name) { await guarded(async () => {
+  const d = await api(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}`);
+  $(`#d-${CSS.escape(name)}`).innerHTML = `<pre>${esc(d.yaml)}</pre>
+    <div class="muted">Versions: ${d.versions.map(v => `<button onclick="rollback('${esc(name)}','${esc(v.version)}')">${esc(v.version)}</button>`).join(" ")} (tap to roll back)</div>
+    <details><summary class="muted">Evidence chats</summary><table>${d.evidence_chats.map(e => `<tr><td>${esc(e.message)}</td><td>${esc(e.reply)}</td></tr>`).join("")}</table></details>`; }); }
+async function rollback(name, v) { await guarded(async () => { await post(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}/rollback`, {version: v}); load(); }); }
+async function send(id) { await guarded(async () => {
+  const r = await post(`/api/tenants/${T()}/drafts/${id}/send`, {final_text: $(`#t-${id}`).value, make_rule: $(`#r-${id}`).checked});
+  alert(`Sent (${r.outcome}).` + (r.promotion ? ` ${r.promotion.skill} moved to rung ${r.promotion.to}.` : "") + (r.diff ? ` Proposed change: ${r.diff.status}.` : "")); load(); }); }
+async function tryMsg() { await guarded(async () => {
+  const r = await post(`/api/tenants/${T()}/messages`, {text: $("#msg").value, customer_name: $("#cname").value || null});
+  $("#out").innerHTML = `<div class="card"><div class="row"><span class="chip">${esc(r.action)}</span><b>${esc(r.skill || "no skill")}</b>
+    <span class="muted">conf ${r.confidence} · ${esc(r.path)} model · Rs ${r.cost_inr}</span></div>
+    <p class="muted">Stored as: ${esc(r.message)}</p><p>${esc(r.draft_for_owner)}</p>${r.reason ? `<p class="sens">Escalated: ${esc(r.reason)}</p>` : ""}</div>`; }); }
+async function override(id) { await guarded(async () => { await post(`/api/tenants/${T()}/diffs/${id}/override`); load(); }); }
+async function replay() { await guarded(async () => { const r = await post(`/api/tenants/${T()}/replay`); $("#out").innerHTML = `<pre class="card">${esc(JSON.stringify(r, null, 2))}</pre>`; }); }
+async function mineUnknowns() { await guarded(async () => { const r = await post(`/api/tenants/${T()}/unknowns/mine`); $("#out").innerHTML = `<div class="card">New proposals: ${esc(r.proposals.join(", ") || "none yet")}</div>`; }); }
+async function upload() { await guarded(async () => {
+  const f = $("#file").files[0]; if (!f) throw new Error("Pick a file first");
+  const fd = new FormData(); fd.append("file", f); fd.append("business_name", $("#biz").value);
+  const r = await fetch(`/api/tenants/${T()}/import`, {method: "POST", body: fd}); const b = await r.json();
+  if (!r.ok) throw new Error(b.detail); $("#out").innerHTML = `<div class="card">Imported ${b.pairs} conversations.</div>`; }); }
+async function mine() { await guarded(async () => { const r = await post(`/api/tenants/${T()}/mine`); $("#out").innerHTML = `<div class="card">Proposed ${r.proposals.length} skills. Open Skills to review.</div>`; }); }
+async function seed() { await guarded(async () => { $("#out").innerHTML = "<p class='muted'>Working…</p>";
+  const r = await post(`/api/tenants/${T()}/demo-seed`, {vertical: $("#vert").value}); $("#out").innerHTML = `<div class="card">Loaded ${r.pairs} chats, proposed ${r.proposals} skills.</div>`; }); }
+async function validateY() { await guarded(async () => { const r = await post(`/api/validate`, {yaml: $("#mkt").value});
+  $("#out").innerHTML = `<div class="card">${r.ok ? "Valid." : "<span class='err'>" + esc(r.errors.join("; ")) + "</span>"} ${esc(r.warnings.join("; "))}</div>`; }); }
+async function mkt() { await guarded(async () => { const r = await post(`/api/tenants/${T()}/marketplace`, {yaml: $("#mkt").value}); $("#out").innerHTML = `<div class="card">Imported ${esc(r.skill)} at rung ${r.rung}.</div>`; }); }
+load();
+</script>
+</body>
+</html>

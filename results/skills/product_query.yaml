@@ -1,0 +1,71 @@
+kaushal_format: '0.1'
+skill: product_query
+title: caffeine / chai / pack
+version: 0.1.0
+owner: chai_patti
+origin: mined
+trust_rung: 2
+category: general
+sensitive_topics: []
+language:
+- en
+- hi
+- hinglish
+trigger:
+  intents:
+  - product_query
+  min_confidence: 0.6
+evidence:
+  learned_from: 189
+  coverage: 0.0898
+  holdout_accuracy: 1.0
+  answer_consistency: 0.947
+  sample_conversation_ids:
+  - chai_patti-20260721-01091
+  - chai_patti-20260825-01601
+  - chai_patti-20260926-02094
+  - chai_patti-20260131-00594
+  - chai_patti-20260410-01291
+  - chai_patti-20260715-00677
+  - chai_patti-20260603-00502
+  - chai_patti-20260816-01952
+  - chai_patti-20260519-00325
+  - chai_patti-20260714-00226
+instructions:
+- Greet the customer by name
+- State the figure 250 exactly as the owner does
+- State the figure 120 exactly as the owner does
+- Share the link chaipatti.in/products
+- State the figure 12 exactly as the owner does
+- Reply in the customer's language (en, hi, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: Hi green tea me caffeine hai kya pls
+  out: '{customer_name} ji, 250 g pack, karib 120 cup, organic, 12 mahine shelf life. chaipatti.in/products'
+- in: hi is kadak chai cffeine free?
+  out: 'Hi {customer_name}, every pack is 250 g (about 120 cups), organic certified, with a 12 month shelf
+    life. Details: chaipatti.in/products'
+- in: tulsi green tea का पैक कितने ग्राम का है? thanks
+  out: नमस्ते {customer_name} जी, हर पैक 250 g का है (लगभग 120 कप), ऑर्गेनिक है और 12 महीने चलता है। chaipatti.in/products
+changelog:
+- version: 0.1.0
+  note: mined from 189 conversations

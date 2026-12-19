@@ -1,0 +1,34 @@
+# A marketplace skill written by a (fictional) consultant. Imported skills always start at rung 0.
+kaushal_format: '0.1'
+skill: courier_delay
+title: Courier delay apology with tracking
+version: 1.0.0
+owner: author_demo
+origin: marketplace
+trust_rung: 0
+category: general
+language: [en, hinglish]
+trigger:
+  intents: [courier_delay]
+  min_confidence: 0.7
+evidence:
+  learned_from: 0
+  coverage: 0.0
+instructions:
+  - Ask for the order ID if it is missing
+  - Look up the status with get_order_status
+  - Apologise once, share the tracking link, never promise a delivery date
+tools:
+  allowed: [get_order_status, create_draft]
+  needs_approval: [send_message]
+  forbidden: [issue_refund, promise_delivery_date]
+escalate_if:
+  - sentiment: angry
+  - mentions: [refund, legal, consumer court]
+examples:
+  - in: "courier is late, order {order_id} still not here"
+    out: "Sorry for the delay {customer_name}. Order {order_id} is {order_status}. Track it at the link in your SMS."
+  - in: "delivery late ho gayi hai {order_id}"
+    out: "Sorry {customer_name}, delay ke liye maafi. Order {order_id} {order_status} hai. SMS wale link se track karein."
+  - in: "courier delay again"
+    out: "Sorry for the delay {customer_name}. Please share your order ID and I will check right away."

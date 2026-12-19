@@ -1,0 +1,28 @@
+[project]
+name = "kaushal-os"
+version = "0.1.0"
+description = "Prototype: turn a business's past conversations into governed AI skills"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2.6", "PyYAML>=6.0", "numpy>=1.26",
+                "scipy>=1.11", "scikit-learn>=1.3", "python-multipart>=0.0.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+claude = ["anthropic"]
+
+[project.scripts]
+kaushal = "kaushal_os.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::FutureWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["kaushal_os*"]
+
+[tool.setuptools.package-data]
+kaushal_os = ["web/*.html"]

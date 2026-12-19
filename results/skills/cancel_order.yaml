@@ -1,0 +1,70 @@
+kaushal_format: '0.1'
+skill: cancel_order
+title: cancel / order / mistake
+version: 0.1.0
+owner: chai_patti
+origin: mined
+trust_rung: 2
+category: general
+sensitive_topics: []
+language:
+- en
+- hi
+- hinglish
+trigger:
+  intents:
+  - cancel_order
+  min_confidence: 0.6
+evidence:
+  learned_from: 156
+  coverage: 0.0741
+  holdout_accuracy: 1.0
+  answer_consistency: 0.878
+  sample_conversation_ids:
+  - chai_patti-20260527-01969
+  - chai_patti-20260523-00836
+  - chai_patti-20260905-02057
+  - chai_patti-20260613-01016
+  - chai_patti-20260802-00978
+  - chai_patti-20260502-00605
+  - chai_patti-20260213-01399
+  - chai_patti-20260428-01170
+  - chai_patti-20260706-00009
+  - chai_patti-20260116-02195
+instructions:
+- Greet the customer by name
+- Share the link chaipatti.in/orders
+- Reply in the customer's language (en, hi, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: order cancel ho satka hai kya KO-72687
+  out: '{customer_name} ji, chaipatti.in/orders pe ship hone tak cancel ho jata hai, uske baad delivery
+    refuse karein.'
+- in: Hello, can I stll cancel KO-12689? thanks
+  out: Hello {customer_name}! You can cancel at chaipatti.in/orders until the order ships; after that,
+    refuse the delivery.
+- in: जी, कृपया मेरा ऑर्डर KO-70151 रद्द करें thanks
+  out: नमस्ते {customer_name} जी, शिप होने से पहले chaipatti.in/orders से रद्द कर सकते हैं। शिप हो गया
+    हो तो डिलीवरी लेने से मना करें।
+changelog:
+- version: 0.1.0
+  note: mined from 156 conversations

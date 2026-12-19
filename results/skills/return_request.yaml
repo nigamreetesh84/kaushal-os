@@ -1,0 +1,67 @@
+kaushal_format: '0.1'
+skill: return_request
+title: return / policy / flavour
+version: 0.1.0
+owner: chai_patti
+origin: mined
+trust_rung: 2
+category: general
+sensitive_topics: []
+language:
+- en
+- hinglish
+trigger:
+  intents:
+  - return_request
+  min_confidence: 0.6
+evidence:
+  learned_from: 128
+  coverage: 0.0608
+  holdout_accuracy: 1.0
+  answer_consistency: 1.0
+  sample_conversation_ids:
+  - chai_patti-20260617-00595
+  - chai_patti-20260115-00622
+  - chai_patti-20260922-00409
+  - chai_patti-20260711-02248
+  - chai_patti-20260824-02231
+  - chai_patti-20260413-00105
+  - chai_patti-20260617-02182
+  - chai_patti-20260507-00472
+  - chai_patti-20260121-02358
+  - chai_patti-20260813-00727
+instructions:
+- Greet the customer by name
+- Share the link chaipatti.in/returns
+- State the figure 7 exactly as the owner does
+- Reply in the customer's language (en, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: return kaies kare 🙏
+  out: '{customer_name} ji, 7 din me unopened pack return kar sakte hain: chaipatti.in/returns'
+- in: order ko-10015 return karna hai
+  out: 'Hi {customer_name}, unopened pack 7 din ke andar return ho sakta hai. Yahan request daalein: chaipatti.in/returns'
+- in: order KO-9718 return karna hai
+  out: '{customer_name} ji, 7 din me unopened pack return kar sakte hain: chaipatti.in/returns'
+changelog:
+- version: 0.1.0
+  note: mined from 128 conversations

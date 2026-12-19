@@ -1,0 +1,70 @@
+kaushal_format: '0.1'
+skill: delivery_time
+title: time / deliver / delivery
+version: 0.1.0
+owner: chai_patti
+origin: mined
+trust_rung: 2
+category: general
+sensitive_topics: []
+language:
+- en
+- hi
+- hinglish
+trigger:
+  intents:
+  - delivery_time
+  min_confidence: 0.6
+evidence:
+  learned_from: 227
+  coverage: 0.1078
+  holdout_accuracy: 1.0
+  answer_consistency: 1.0
+  sample_conversation_ids:
+  - chai_patti-20260221-00406
+  - chai_patti-20260809-01433
+  - chai_patti-20260113-01850
+  - chai_patti-20260828-01855
+  - chai_patti-20260610-00659
+  - chai_patti-20260608-01475
+  - chai_patti-20260119-01134
+  - chai_patti-20260414-00726
+  - chai_patti-20260126-00371
+  - chai_patti-20260116-01956
+instructions:
+- Greet the customer by name
+- State the figure 5 exactly as the owner does
+- State the figure 3 exactly as the owner does
+- State the figure 8 exactly as the owner does
+- Reply in the customer's language (en, hi, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: delivery time to Mysuru?
+  out: 'Hello {customer_name}! We deliver across India: 3-5 days for metros, 5-8 days for other cities
+    like Mysuru.'
+- in: Hi Jaipur me delivery kitne din me hogi - <NAME>?
+  out: Hi {customer_name}, metro cities me 3-5 din aur baaki jagah (Jaipur bhi) 5-8 din lagte hain.
+- in: Jaipur में डिलीवरी कितने दिन में होगी? asap
+  out: नमस्ते {customer_name} जी, मेट्रो शहरों में 3-5 दिन और Jaipur जैसे शहरों में 5-8 दिन लगते हैं।
+changelog:
+- version: 0.1.0
+  note: mined from 227 conversations

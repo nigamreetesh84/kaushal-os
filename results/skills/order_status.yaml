@@ -1,0 +1,97 @@
+kaushal_format: '0.1'
+skill: order_status
+title: order / status / kaha
+version: 0.4.0
+owner: chai_patti
+origin: mined
+trust_rung: 3
+category: general
+sensitive_topics: []
+language:
+- en
+- hi
+- hinglish
+trigger:
+  intents:
+  - order_status
+  min_confidence: 0.6
+evidence:
+  learned_from: 472
+  coverage: 0.2242
+  holdout_accuracy: 1.0
+  answer_consistency: 0.969
+  sample_conversation_ids:
+  - chai_patti-20260217-02134
+  - chai_patti-20260521-00746
+  - chai_patti-20260709-02324
+  - chai_patti-20260224-01663
+  - chai_patti-20260909-01783
+  - chai_patti-20260315-01266
+  - chai_patti-20260202-02310
+  - chai_patti-20260729-00657
+  - chai_patti-20260628-01182
+  - chai_patti-20260825-00990
+instructions:
+- If the order ID is missing, ask for it before answering
+- Look up the order status with get_order_status; never guess it
+- Greet the customer by name
+- Share the link chaipatti.in/track
+- Reply in the customer's language (hinglish)
+- Reply in the customer's language (en)
+- Reply in the customer's language (hi)
+- Reply in the customer's language (en, hi, hinglish)
+- Hand over to the owner if the customer is angry or the question is outside this skill
+tools:
+  allowed:
+  - create_draft
+  - get_order_status
+  needs_approval:
+  - send_message
+  forbidden:
+  - issue_refund
+  - change_price
+  - promise_delivery_date
+escalate_if:
+- sentiment: angry
+- mentions:
+  - legal
+  - consumer court
+  - consumer forum
+  - police
+  - lawyer
+  - fraud
+  - refund
+examples:
+- in: hi whree is my order ko-67200 - <NAME>
+  out: Hello {customer_name}! Order {order_id} is {order_status}. You can track it at chaipatti.in/track/{order_id}
+- in: Hi order KO-53614 abhi tak nahi aaya - <NAME>?
+  out: 'Hi {customer_name}, aapka order {order_id} {order_status} hai. Track karein: chaipatti.in/track/{order_id}'
+- in: मेरा ऑर्डर KO-99281 कब आएगा? thanks
+  out: '{customer_name} जी, ऑर्डर {order_id} अभी {order_status} है। लिंक: chaipatti.in/track/{order_id}'
+- in: मेरा रिफंड कब आएगा? my number is <PHONE> 🙏
+  out: नमस्ते {customer_name} जी, रिटर्न मिलने के 5-7 कार्य दिवस में रिफंड आपके खाते में आ जाता है।
+- in: bhaiya mera order kab aayega
+  out: '{customer_name} ji, order ID share kijiye jo KO- se shuru hota hai, status bata deta hoon.'
+- in: bhaiya mera order kab aayega??
+  out: Hi {customer_name}, apna order ID bhejiye (KO- se start hota hai), main abhi check karta hoon.
+- in: bhaiya mera order kab aayega?
+  out: '{customer_name} ji, order ID share kijiye jo KO- se shuru hota hai, status bata deta hoon.'
+- in: whree is my order???
+  out: Hi {customer_name}, please share your order ID (it starts with KO-) and I will check right away.
+- in: good morning. track my order please?
+  out: Hello {customer_name}! Could you send the order ID starting with KO-? I'll check the status.
+- in: good morning. track my order please
+  out: Hi {customer_name}, please share your order ID (it starts with KO-) and I will check right away.
+- in: मेरा ऑर्डर अभी तक नहीं आया
+  out: नमस्ते {customer_name} जी, कृपया अपना ऑर्डर ID भेजें (KO- से शुरू होता है), मैं अभी देखता हूँ।
+- in: मेरा ऑर्डर अभी तक नहीं आया?
+  out: नमस्ते {customer_name} जी, कृपया अपना ऑर्डर ID भेजें (KO- से शुरू होता है), मैं अभी देखता हूँ।
+changelog:
+- version: 0.1.0
+  note: mined from 287 conversations
+- version: 0.2.0
+  note: merged order_kiya
+- version: 0.3.0
+  note: merged track_come
+- version: 0.4.0
+  note: merged skill_0
