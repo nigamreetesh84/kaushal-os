@@ -1,4 +1,4 @@
-"""Synthetic chat history for two verticals (a D2C tea brand and a coaching institute).
+"""Synthetic chat history for three verticals (a D2C tea brand, a coaching institute and an NBFC).
 
 Everything here is invented. Labels (true intent, language, whether a human would escalate) are
 kept beside each conversation for evaluation only; the miner and router never see them.
@@ -352,11 +352,87 @@ COACH_LONG_TAIL = [
     ("teacher ka naam kya hai physics ke", "Hi {name}, physics Sharma sir padhate hain."),
 ]
 
+# --------------------------------------------------------------------------------------------
+# Vertical 3: Sahyog Finance (small-business and two-wheeler loan NBFC, several branches).
+# Used by the enterprise console demo. No account data appears in any reply.
+# --------------------------------------------------------------------------------------------
+NBFC_POLICY = {"site": "sahyogfinance.in", "app": "Sahyog", "emi_day": "5th", "fc_pct": 4, "noc_days": 15,
+               "rate": 14}
+NBFC = {
+    "emi_due_date": {"weight": 0.2, "customer": {
+        "en": ["when is my EMI due", "what is my EMI date", "which date does the EMI get deducted",
+               "EMI date for my loan?"],
+        "hinglish": ["EMI kab katega", "meri EMI ki date kya hai", "EMI kis tareekh ko cut hoti hai",
+                     "loan ki EMI date batao"],
+        "hi": ["मेरी EMI किस तारीख को कटती है?"]},
+        "reply": {"en": ["Hi {name}, your EMI is due on the {emi_day} of every month. You can see it in the {app} app under My Loan."],
+                  "hinglish": ["Hi {name}, EMI har mahine {emi_day} ko due hoti hai. {app} app me My Loan me dekh sakte hain."],
+                  "hi": ["नमस्ते {name} जी, EMI हर महीने {emi_day} तारीख को होती है। {app} ऐप में My Loan में देखें।"]}},
+    "pay_emi_online": {"weight": 0.14, "sensitive": True, "customer": {
+        "en": ["how do I pay my EMI online", "can I pay EMI by UPI", "EMI payment link please"],
+        "hinglish": ["EMI online kaise pay kare", "UPI se EMI de sakte hai kya", "EMI payment ka link bhejo"],
+        "hi": ["EMI ऑनलाइन कैसे भरें?"]},
+        "reply": {"en": ["Hi {name}, pay at {site}/pay or set up UPI autopay in the {app} app; the payment shows within 24 hours."],
+                  "hinglish": ["Hi {name}, {site}/pay pe ya {app} app me UPI autopay se payment kar sakte hain; 24 ghante me dikh jata hai."],
+                  "hi": ["नमस्ते {name} जी, {site}/pay पर या {app} ऐप में UPI ऑटोपे से भुगतान करें; 24 घंटे में दिखेगा।"]}},
+    "loan_statement": {"weight": 0.14, "customer": {
+        "en": ["I need my loan statement", "please send the statement of account", "how to get loan statement"],
+        "hinglish": ["loan ka statement chahiye", "statement bhej do please", "statement kaise milega"],
+        "hi": ["मुझे लोन स्टेटमेंट चाहिए"]},
+        "reply": {"en": ["Hi {name}, download it at {site}/statement, or we will email it within 2 working days."],
+                  "hinglish": ["Hi {name}, {site}/statement se download karein, ya 2 working days me email kar denge."],
+                  "hi": ["नमस्ते {name} जी, {site}/statement से डाउनलोड करें, या 2 कार्य दिवस में ईमेल कर देंगे।"]}},
+    "foreclosure": {"weight": 0.1, "sensitive": True, "customer": {
+        "en": ["can I close my loan early", "foreclosure charges?", "I want to prepay the full loan"],
+        "hinglish": ["loan jaldi band kar sakte hai kya", "foreclosure charge kitna hai", "pura loan ek saath bharna hai"],
+        "hi": ["क्या मैं लोन जल्दी बंद कर सकता हूँ?"]},
+        "reply": {"en": ["Hi {name}, you can close it after 6 EMIs with a {fc_pct}% charge on the principal; we share the closing amount in 2 working days."],
+                  "hinglish": ["Hi {name}, 6 EMI ke baad band kar sakte hain, principal pe {fc_pct}% charge; closing amount 2 working days me bhejenge."],
+                  "hi": ["नमस्ते {name} जी, 6 EMI के बाद {fc_pct}% शुल्क के साथ बंद कर सकते हैं; closing amount 2 कार्य दिवस में भेजेंगे।"]}},
+    "noc_request": {"weight": 0.12, "customer": {
+        "en": ["loan is closed, when will I get the NOC", "need NOC for my bike loan", "NOC not received yet"],
+        "hinglish": ["loan band ho gaya NOC kab milega", "bike loan ka NOC chahiye", "NOC abhi tak nahi aaya"],
+        "hi": ["NOC कब मिलेगा?"]},
+        "reply": {"en": ["Hi {name}, the NOC is emailed within {noc_days} working days of the last EMI; you can also collect it at the branch."],
+                  "hinglish": ["Hi {name}, last EMI ke {noc_days} working days me NOC email ho jata hai; branch se bhi le sakte hain."],
+                  "hi": ["नमस्ते {name} जी, आखिरी EMI के {noc_days} कार्य दिवस में NOC ईमेल हो जाता है; शाखा से भी ले सकते हैं।"]}},
+    "branch_timings": {"weight": 0.12, "customer": {
+        "en": ["what are the branch timings", "is the {city} branch open on Saturday", "branch working hours?"],
+        "hinglish": ["branch kitne baje khulti hai", "{city} branch Saturday ko khuli hai kya", "branch ka time kya hai"],
+        "hi": ["शाखा का समय क्या है?"]},
+        "reply": {"en": ["Hi {name}, branches are open 10 am to 5 pm, Monday to Saturday, closed on 2nd and 4th Saturdays."],
+                  "hinglish": ["Hi {name}, branch 10 am se 5 pm, Monday se Saturday khuli hai; 2nd aur 4th Saturday band."],
+                  "hi": ["नमस्ते {name} जी, शाखा सुबह 10 से शाम 5, सोमवार से शनिवार; दूसरे और चौथे शनिवार बंद।"]}},
+    "kyc_update": {"weight": 0.1, "customer": {
+        "en": ["I changed my address, how do I update it", "how to update KYC", "need to change my email in the loan account"],
+        "hinglish": ["address change karna hai", "KYC update kaise kare", "loan account me email badalna hai"],
+        "hi": ["पता कैसे बदलें?"]},
+        "reply": {"en": ["Hi {name}, upload the new proof at {site}/kyc; changes show in 3 working days."],
+                  "hinglish": ["Hi {name}, naya proof {site}/kyc pe upload karein; 3 working days me update ho jayega."],
+                  "hi": ["नमस्ते {name} जी, नया प्रमाण {site}/kyc पर अपलोड करें; 3 कार्य दिवस में अपडेट होगा।"]}},
+    "interest_rate": {"weight": 0.08, "customer": {
+        "en": ["what is the interest rate for a business loan", "rate of interest?", "how much interest do you charge"],
+        "hinglish": ["business loan ka interest kitna hai", "byaj dar kya hai", "loan kitne percent pe milega"],
+        "hi": ["ब्याज दर क्या है?"]},
+        "reply": {"en": ["Hi {name}, business loans start at {rate}% a year; the final rate depends on your profile."],
+                  "hinglish": ["Hi {name}, business loan {rate}% saalana se shuru; final rate aapki profile pe depend karta hai."],
+                  "hi": ["नमस्ते {name} जी, बिज़नेस लोन {rate}% सालाना से शुरू; अंतिम दर प्रोफ़ाइल पर निर्भर।"]}},
+}
+NBFC_LONG_TAIL = [
+    ("do you give home loans", "Hi {name}, not yet, we offer business and two-wheeler loans."),
+    ("are you hiring field officers", "Hi {name}, please apply at our careers page."),
+    ("gold loan milta hai kya", "Hi {name}, abhi gold loan nahi dete."),
+    ("can my father be co-applicant", "Hi {name}, yes, please bring his KYC to the branch."),
+    ("do you have an office in Dubai", "Hi {name}, we operate only in India."),
+]
+
 VERTICALS = {
     "d2c": {"tenant": "chai_patti", "business": "Chai Patti Co.", "intents": D2C, "policy": D2C_POLICY,
             "long_tail": D2C_LONG_TAIL, "oid_prefix": "KO", "long_tail_share": 0.04, "angry_share": 0.03},
     "coaching": {"tenant": "vidya_classes", "business": "Vidya Classes", "intents": COACH, "policy": COACH_POLICY,
                  "long_tail": COACH_LONG_TAIL, "oid_prefix": None, "long_tail_share": 0.03, "angry_share": 0.0},
+    "nbfc": {"tenant": "sahyog_finance", "business": "Sahyog Finance", "intents": NBFC, "policy": NBFC_POLICY,
+             "long_tail": NBFC_LONG_TAIL, "oid_prefix": None, "long_tail_share": 0.03, "angry_share": 0.0},
 }
 LANG_MIX = {"en": 0.40, "hinglish": 0.45, "hi": 0.15}
 

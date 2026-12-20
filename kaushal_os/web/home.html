@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaushal OS (prototype)</title>
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e4e2da; --accent:#1f6f5c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --card:#1f1f1d; --ink:#eceae4; --muted:#a19f97; --line:#34332f; --accent:#5fc3a6; } }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--ink) }
+  main { max-width:720px; margin:40px auto; padding:0 16px }
+  a.card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line);
+           border-radius:14px; padding:18px; margin:14px 0 } a.card:hover { border-color:var(--accent) }
+  h1 { margin:0 0 4px } p { margin:4px 0 } .muted { color:var(--muted); font-size:14px } b { color:var(--accent) }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kaushal OS</h1>
+  <p class="muted">Prototype. Every number comes from synthetic chats; nothing here has seen real customer data.</p>
+  <a class="card" href="/owner"><b>Owner phone view</b><p>For a shop owner on a phone: approve or edit replies in one tap, see how far each skill can be trusted.</p><p class="muted">One shop, no sign-in in this prototype.</p></a>
+  <a class="card" href="/console"><b>Enterprise console</b><p>For NBFCs and multi-branch businesses: roles, approval chains for each trust level, audit log with CSV export, regression reports.</p><p class="muted">Company sign-in (SSO) is stubbed.</p></a>
+  <a class="card" href="/classic"><b>Classic dashboard</b><p>The original one-page dashboard with every tab.</p></a>
+</main>
+</body>
+</html>

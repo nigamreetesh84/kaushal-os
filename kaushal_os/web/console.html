@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaushal OS · Enterprise console</title>
+<style>
+  :root { --bg:#f5f6f8; --panel:#fff; --side:#14231f; --side-ink:#cfe0da; --side-on:#2a4a41; --ink:#161a1d; --muted:#667079;
+          --line:#e2e5e9; --accent:#1f6f5c; --accent-ink:#fff; --warn:#9a5800; --warn-soft:#fbf0e0; --bad:#b0282d; --bad-soft:#fbe9e9;
+          --ok:#1f6f5c; --ok-soft:#e5f2ed; --r0:#8a8780; --r1:#3d6fb4; --r2:#8a5cc2; --r3:#1f6f5c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1213; --panel:#181c1e; --side:#0b1513; --side-ink:#a9c2ba; --side-on:#1d342e; --ink:#e7ebee; --muted:#93a0a9;
+            --line:#2a3033; --accent:#5fc3a6; --accent-ink:#0b1513; --warn:#e7a54f; --warn-soft:#33281a; --bad:#ef8285; --bad-soft:#3a1f20;
+            --ok:#5fc3a6; --ok-soft:#173029; --r0:#a3a198; --r1:#7fa8e6; --r2:#b993ea; --r3:#5fc3a6; } }
+  * { box-sizing:border-box } body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink) }
+  .app { display:grid; grid-template-columns:232px 1fr; min-height:100vh }
+  aside { background:var(--side); color:var(--side-ink); padding:16px 12px; position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:4px }
+  aside .brand { font-weight:700; font-size:16px; color:#fff; padding:4px 10px 12px } aside .brand small { display:block; font-weight:400; color:var(--side-ink); font-size:12px }
+  aside select { margin:0 6px 12px; background:var(--side-on); color:#fff; border:0; border-radius:8px; padding:8px; font:inherit }
+  aside a { color:var(--side-ink); text-decoration:none; padding:8px 10px; border-radius:8px; display:flex; justify-content:space-between; cursor:pointer }
+  aside a.on, aside a:hover { background:var(--side-on); color:#fff } aside .count { background:var(--bad); color:#fff; border-radius:999px; padding:0 7px; font-size:12px }
+  aside .foot { margin-top:auto; font-size:12px; padding:10px; opacity:.8 }
+  .top { display:flex; align-items:center; gap:12px; padding:12px 24px; border-bottom:1px solid var(--line); background:var(--panel); position:sticky; top:0; z-index:3 }
+  .top h1 { font-size:18px; margin:0; flex:1 } .who { text-align:right; font-size:13px } .who small { color:var(--muted); display:block }
+  .stub { background:var(--warn-soft); color:var(--warn); padding:8px 24px; font-size:13px }
+  main { padding:20px 24px 60px; max-width:1280px }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:12px; margin-bottom:16px }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px } .kpi .n { font-size:26px; font-weight:700 } .kpi .l { color:var(--muted); font-size:13px }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px }
+  .panel h2 { font-size:15px; margin:0 0 10px } .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+  table { width:100%; border-collapse:collapse } th { text-align:left; font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.03em }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top } tr:hover td { background:color-mix(in srgb, var(--bg) 60%, transparent) }
+  button { font:inherit; border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:8px; padding:6px 12px; cursor:pointer }
+  button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent) } button.danger { color:var(--bad) }
+  button:disabled { opacity:.45; cursor:not-allowed }
+  input, select, textarea { font:inherit; border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:var(--panel); color:var(--ink) }
+  textarea { width:100%; min-height:80px } .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:end; margin-bottom:12px }
+  .filters label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:2px }
+  .muted { color:var(--muted) } .small { font-size:12px } .mono { font-family:ui-monospace, Menlo, monospace; font-size:12px }
+  .pill { display:inline-block; border-radius:999px; padding:1px 8px; font-size:12px; background:var(--bg); white-space:nowrap }
+  .pill.ok { background:var(--ok-soft); color:var(--ok) } .pill.warn { background:var(--warn-soft); color:var(--warn) } .pill.bad { background:var(--bad-soft); color:var(--bad) }
+  .rung { font-weight:600 } .r0 { color:var(--r0) } .r1 { color:var(--r1) } .r2 { color:var(--r2) } .r3 { color:var(--r3) }
+  .steps { display:flex; gap:4px; flex-wrap:wrap } .step { border:1px solid var(--line); border-radius:6px; padding:2px 6px; font-size:12px }
+  .step.approved { background:var(--ok-soft); color:var(--ok); border-color:transparent } .step.rejected { background:var(--bad-soft); color:var(--bad); border-color:transparent }
+  .step.next { border-color:var(--warn); color:var(--warn) }
+  .bars { display:flex; gap:8px; align-items:flex-end; height:120px; padding-top:8px } .bars div { flex:1; text-align:center; font-size:12px; color:var(--muted) }
+  .bars span { display:block; border-radius:6px 6px 0 0; margin:0 auto 4px; width:70% }
+  pre { white-space:pre-wrap; font-size:12px; background:var(--bg); padding:10px; border-radius:8px; max-height:420px; overflow:auto }
+  .drawer { position:fixed; top:0; right:0; bottom:0; width:min(640px, 96vw); background:var(--panel); border-left:1px solid var(--line); z-index:10; overflow:auto; padding:20px; box-shadow:-8px 0 24px rgba(0,0,0,.12) }
+  .err { background:var(--bad-soft); color:var(--bad); padding:8px 12px; border-radius:8px; margin-bottom:12px }
+  .center { max-width:520px; margin:8vh auto; padding:0 16px } .center .panel { padding:24px }
+  .pager { display:flex; gap:8px; align-items:center; margin-top:10px }
+  #toast { position:fixed; right:20px; bottom:20px; background:var(--ink); color:var(--bg); padding:10px 14px; border-radius:8px; display:none; z-index:30; max-width:420px }
+  @media (max-width: 860px) { .app { grid-template-columns:1fr } aside { position:static; height:auto; flex-direction:row; flex-wrap:wrap } .grid2 { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="toast"></div>
+<script>
+const RUNGS = ["Shadow", "Draft", "Approve-to-send", "Auto within limits"];
+const NAV = [["dashboard", "Dashboard"], ["approvals", "Approvals"], ["queue", "Review queue"], ["skills", "Skills"],
+             ["regression", "Regression"], ["audit", "Audit log"], ["users", "Users & roles"], ["policy", "Approval policy"]];
+let S = {token: localStorage.getItem("kaushal_token"), me: null, tenant: localStorage.getItem("kaushal_console_tenant"), view: "dashboard", auditPage: 0};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const pct = v => v == null ? "—" : Math.round(v * 100) + "%";
+const can = p => S.me && S.me.permissions.includes(p);
+const T = () => encodeURIComponent(S.tenant);
+const rung = r => r == null ? "—" : `<span class="rung r${r}">${r} · ${RUNGS[r]}</span>`;
+function toast(m) { const e = $("#toast"); e.textContent = m; e.style.display = "block"; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = "none", 3500); }
+
+async function api(path, opts = {}, raw = false) {
+  const headers = {"Content-Type": "application/json"};
+  if (S.token) headers.Authorization = "Bearer " + S.token;
+  const r = await fetch(path, {headers, ...opts});
+  if (r.status === 401) { signOut(false); throw new Error("Your session ended. Please sign in again."); }
+  if (raw) { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText); return r; }
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || r.statusText);
+  return body;
+}
+const post = (p, b, m = "POST") => api(p, {method: m, body: JSON.stringify(b || {})});
+
+// ------------------------------------------------------------------ sign-in (SSO stub)
+async function signInPage(msg) {
+  const info = await fetch("/api/auth/sso").then(r => r.json());
+  $("#root").innerHTML = `<div class="center"><div class="panel">
+    <h2 style="margin-top:0">Kaushal OS · Enterprise console</h2>
+    <p class="pill warn">Company sign-in is stubbed</p>
+    <p class="muted">${esc(info.note)} In production this button would send you to your company's identity provider.</p>
+    ${msg ? `<div class="err">${esc(msg)}</div>` : ""}
+    ${info.org_exists ? `<p><b>Sign in as a demo user</b></p>${(info.dev_users || []).map(u => `<div style="margin:6px 0"><button style="width:100%;text-align:left" onclick="signIn('${esc(u.email)}')">
+        <b>${esc(u.name)}</b> <span class="pill">${esc(u.role)}</span><br><span class="muted small">${esc(u.email)}</span></button></div>`).join("")}`
+      : `<p>No organisation exists in this database yet.</p><button class="primary" id="setupBtn" onclick="setupDemo()">Create the demo organisation</button>
+         <p class="muted small">Builds Sahyog Finance, a synthetic NBFC with two branches and five users, then simulates past chats and live messages. Takes about a minute.</p>`}
+    <p class="small"><a href="/">← Back to views</a></p></div></div>`;
+}
+async function setupDemo() {
+  $("#setupBtn").disabled = true; $("#setupBtn").textContent = "Building… about a minute";
+  const r = await fetch("/api/console/demo-setup", {method: "POST"});
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) return signInPage(body.detail || "setup failed");
+  toast(`Built in ${body.seconds} s`); signInPage();
+}
+async function signIn(email) {
+  const r = await fetch("/api/auth/sso/stub-login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email})});
+  const body = await r.json();
+  if (!r.ok) return signInPage(body.detail);
+  S.token = body.token; localStorage.setItem("kaushal_token", S.token); boot();
+}
+async function signOut(call = true) {
+  if (call && S.token) await fetch("/api/auth/logout", {method: "POST", headers: {Authorization: "Bearer " + S.token}});
+  S.token = null; S.me = null; localStorage.removeItem("kaushal_token"); signInPage();
+}
+
+// ------------------------------------------------------------------ shell
+async function boot() {
+  if (!S.token) return signInPage();
+  try { S.me = await api("/api/me"); } catch (e) { return signInPage(e.message); }
+  if (!S.me.tenants.includes(S.tenant)) S.tenant = S.me.tenants[0];
+  shell(); show(S.view);
+}
+function shell() {
+  const u = S.me.user;
+  $("#root").innerHTML = `<div class="app"><aside>
+      <div class="brand">Kaushal OS<small>Enterprise console · prototype</small></div>
+      <select onchange="S.tenant=this.value;localStorage.setItem('kaushal_console_tenant',this.value);show(S.view)">
+        ${S.me.tenants.map(t => `<option ${t === S.tenant ? "selected" : ""} value="${esc(t)}">${esc(t)}</option>`).join("")}</select>
+      ${NAV.map(([k, l]) => `<a id="nav-${k}" onclick="show('${k}')"><span>${l}</span><span id="cnt-${k}"></span></a>`).join("")}
+      <div class="foot">Synthetic data only.<br><a href="/owner" style="color:inherit">Owner phone view</a> · <a href="/" style="color:inherit">All views</a></div>
+    </aside><div>
+      <div class="top"><h1 id="title"></h1><div class="who"><b>${esc(u.name)}</b><small>${esc(u.role)} · ${esc(u.email)}</small></div><button onclick="signOut()">Sign out</button></div>
+      <div class="stub">Company sign-in (SSO) is a stub in this prototype: sessions come from a local demo login, not your identity provider. Roles are enforced by the API.</div>
+      <main id="main"></main></div></div>`;
+}
+async function show(view) {
+  S.view = view;
+  document.querySelectorAll("aside a").forEach(a => a.classList.toggle("on", a.id === "nav-" + view));
+  $("#title").textContent = NAV.find(n => n[0] === view)[1] + " · " + S.tenant;
+  $("#main").innerHTML = `<p class="muted">Loading…</p>`;
+  try { await VIEWS[view](); } catch (e) { $("#main").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  counts();
+}
+async function counts() {
+  try {
+    const d = await api(`/api/tenants/${T()}/dashboard`);
+    $("#cnt-approvals").innerHTML = d.promotions_for_my_role ? `<span class="count">${d.promotions_for_my_role}</span>` : "";
+    $("#cnt-queue").innerHTML = d.queue_total ? `<span class="count">${d.queue_total}</span>` : "";
+  } catch (e) {}
+}
+const guard = async (fn, okMsg) => { try { const r = await fn(); if (okMsg) toast(okMsg); show(S.view); return r; } catch (e) { toast(e.message); } };
+
+// ------------------------------------------------------------------ views
+const VIEWS = {
+  async dashboard() {
+    const d = await api(`/api/tenants/${T()}/dashboard`);
+    const s = d.serving, maxR = Math.max(1, ...d.by_rung), colors = ["var(--r0)", "var(--r1)", "var(--r2)", "var(--r3)"];
+    $("#main").innerHTML = `<div class="kpis">
+      <div class="kpi"><div class="n">${d.skills.approved || 0}</div><div class="l">Live skills (${d.skills.proposed || 0} proposed)</div></div>
+      <div class="kpi"><div class="n">${d.promotions_pending}</div><div class="l">Promotions waiting · ${d.promotions_for_my_role} need your role</div></div>
+      <div class="kpi"><div class="n">${d.queue_total}</div><div class="l">Replies in the review queue</div></div>
+      <div class="kpi"><div class="n">${s.messages}</div><div class="l">Messages handled · ${pct((s.actions.auto_sent || 0) / Math.max(1, s.messages))} auto-sent</div></div>
+      <div class="kpi"><div class="n">Rs ${s.model_cost_inr_per_chat}</div><div class="l">Model cost per chat (estimate)</div></div>
+      <div class="kpi"><div class="n">${d.diffs_waiting}</div><div class="l">Learned changes blocked by replay</div></div></div>
+      <div class="grid2"><div class="panel"><h2>Live skills by trust level</h2><div class="bars">${d.by_rung.map((n, i) =>
+          `<div><b style="color:var(--ink)">${n}</b><span style="height:${8 + 80 * n / maxR}px;background:${colors[i]}"></span>${RUNGS[i]}</div>`).join("")}</div></div>
+        <div class="panel"><h2>Where messages went</h2><table>${Object.entries(s.actions).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
+          `<tr><td>${esc(k)}</td><td>${v}</td><td class="muted">${pct(v / Math.max(1, s.messages))}</td></tr>`).join("") || "<tr><td class='muted'>No messages yet</td></tr>"}</table></div></div>
+      <div class="panel"><h2>Recent activity</h2>${auditTable(d.recent)}<p><a onclick="show('audit')" style="cursor:pointer">Open the audit log →</a></p></div>`;
+  },
+
+  async approvals() {
+    const st = S.apStatus || "pending";
+    const rows = await api(`/api/tenants/${T()}/promotions${st === "all" ? "" : "?status=" + st}`);
+    const role = S.me.user.role;
+    $("#main").innerHTML = `<div class="filters"><label>Status<select onchange="S.apStatus=this.value;show('approvals')">
+        ${["pending", "approved", "rejected", "stale", "all"].map(x => `<option ${x === st ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+        <span class="muted small">Each move up the trust ladder needs every step of the branch's chain, in order, by different people. Moves down happen at once.</span></div>
+      <div class="panel"><table><tr><th>#</th><th>Skill</th><th>Move</th><th>Evidence</th><th>Approval chain</th><th>Opened</th><th></th></tr>
+      ${rows.map(p => {
+        const next = p.steps.find(s => s.status === "waiting");
+        const mine = p.status === "pending" && next && next.role === role && !p.steps.some(s => s.by === S.me.user.id);
+        const e = p.evidence;
+        return `<tr><td>${p.id}</td><td><b>${esc(p.skill)}</b><div class="muted small">v${esc(p.version)}${e.sensitive ? ' · <span class="pill warn">sensitive</span>' : ""}</div></td>
+          <td>${rung(p.from_rung)}<br>→ ${rung(p.to_rung)}</td>
+          <td class="small">${e.decisions} decisions<br>ok ${pct(e.ok_rate)} · unchanged ${pct(e.unchanged_rate)}<br>replay ${pct(e.replay_accuracy)} on ${e.replay_chats} chats<br>complaints ${e.complaints}</td>
+          <td><div class="steps">${p.steps.map(s => `<span class="step ${s.status} ${s === next && p.status === "pending" ? "next" : ""}" title="${esc(s.by_name || "")} ${esc(s.note || "")}">${esc(s.role)}${s.by_name ? ": " + esc(s.by_name) : ""}</span>`).join("→")}</div>
+            <div class="small muted">${esc(p.status)}${p.close_note ? " · " + esc(p.close_note) : ""}</div></td>
+          <td class="small">${esc((p.created_at || "").replace("T", " "))}</td>
+          <td>${p.status === "pending" ? (mine ? `<button class="primary" onclick="decide(${p.id},true)">Approve</button> <button class="danger" onclick="decide(${p.id},false)">Reject</button>`
+               : `<span class="muted small">Waiting for ${esc(next.role)}</span>`) : ""}</td></tr>`;
+      }).join("") || `<tr><td colspan="7" class="muted">Nothing here.</td></tr>`}</table></div>`;
+  },
+
+  async queue() {
+    const rows = await api(`/api/tenants/${T()}/inbox?limit=100`);
+    const ok = can("reply");
+    $("#main").innerHTML = `${ok ? "" : `<div class="err">Your role can see the queue but cannot send replies.</div>`}
+      <div class="panel"><table><tr><th>#</th><th>Status</th><th>Skill</th><th>Customer message</th><th>Draft</th><th></th></tr>
+      ${rows.map(d => `<tr><td>${d.id}</td><td><span class="pill ${d.status === "escalated" ? "bad" : d.status === "unknown" ? "warn" : ""}">${esc(d.status)}</span></td>
+        <td>${esc(d.skill || "—")}<div class="small">${rung(d.rung)}</div><div class="muted small">${d.confidence != null ? pct(d.confidence) + " · " + esc(d.path) : ""}</div></td>
+        <td class="small">${esc(d.message)}</td><td><textarea id="q${d.id}" ${ok ? "" : "disabled"}>${esc(d.draft_for_owner || d.draft)}</textarea>
+          ${d.skill ? `<label class="small"><input type="checkbox" id="qr${d.id}" ${ok ? "" : "disabled"}> make it a rule</label>` : ""}</td>
+        <td><button class="primary" ${ok ? "" : "disabled"} onclick="sendQ(${d.id})">Send</button></td></tr>`).join("") || `<tr><td colspan="6" class="muted">Queue is empty.</td></tr>`}</table></div>`;
+  },
+
+  async skills() {
+    const rows = await api(`/api/tenants/${T()}/skills`);
+    $("#main").innerHTML = `<div class="panel"><table><tr><th>Skill</th><th>Status</th><th>Level</th><th>Version</th><th>Learned from</th><th>Decisions</th><th>Next level</th><th></th></tr>
+      ${rows.map(s => {
+        const g = s.next_gate;
+        const next = s.pending_promotion ? `<span class="pill warn">request #${s.pending_promotion.id} → ${RUNGS[s.pending_promotion.to]}</span>`
+          : g.capped ? `<span class="muted small">${g.why === "sensitive" ? "capped: sensitive" : "top level"}</span>`
+          : `<span class="small">${Math.min(g.have, g.need)}/${g.need} · ${pct(g.rate)} of ${pct(g.rate_needed)}</span>`;
+        return `<tr><td><b>${esc(s.skill)}</b>${s.sensitive ? ` <span class="pill warn">${esc(s.sensitive_topics.join(", "))}</span>` : ""}<div class="muted small">${esc(s.example)}</div></td>
+          <td><span class="pill ${s.status === "approved" ? "ok" : s.status === "proposed" ? "warn" : ""}">${esc(s.status)}</span></td><td>${rung(s.rung)}</td>
+          <td class="mono">${esc(s.version)}</td><td>${s.evidence.learned_from}</td><td>${s.stats.n} · ok ${pct(s.stats.n ? s.stats.ok / s.stats.n : null)}</td><td>${next}</td>
+          <td><button onclick="openSkill('${esc(s.skill)}')">Open</button></td></tr>`;
+      }).join("") || `<tr><td colspan="8" class="muted">No skills yet.</td></tr>`}</table></div>`;
+  },
+
+  async regression() {
+    const skills = (await api(`/api/tenants/${T()}/skills`)).filter(s => s.status === "approved");
+    S.regSkill = S.regSkill && skills.some(s => s.skill === S.regSkill) ? S.regSkill : (skills[0] || {}).skill;
+    let h = `<div class="filters"><label>Skill<select onchange="S.regSkill=this.value;show('regression')">${skills.map(s => `<option ${s.skill === S.regSkill ? "selected" : ""}>${esc(s.skill)}</option>`).join("")}</select></label>
+      <button ${can("replay") ? "" : "disabled"} onclick="runReplay()">Run full replay for this branch</button><span class="muted small">Replay uses frozen past chats that were never mined.</span></div><div id="replayAll"></div>`;
+    if (S.regSkill) {
+      const r = await api(`/api/tenants/${T()}/skills/${encodeURIComponent(S.regSkill)}/regression`);
+      const cls = r.verdict === "no regression" ? "ok" : r.verdict.startsWith("regressed") ? "bad" : "warn";
+      h += `<div class="kpis"><div class="kpi"><div class="n">${pct(r.replay.accuracy)}</div><div class="l">Replay accuracy, v${esc(r.version)} on ${r.replay.chats} chats</div></div>
+        <div class="kpi"><div class="n">${r.vs_previous ? pct(r.vs_previous.before) + " → " + pct(r.vs_previous.after) : "—"}</div><div class="l">${r.vs_previous ? "v" + esc(r.vs_previous.version) + " → v" + esc(r.version) + " on " + r.vs_previous.chats + " chats" : "No earlier version"}</div></div>
+        <div class="kpi"><div class="n"><span class="pill ${cls}" style="font-size:14px">${esc(r.verdict)}</span></div><div class="l">Verdict</div></div>
+        <div class="kpi"><div class="n">${rung(r.rung)}</div><div class="l">Current level</div></div></div>
+        <div class="panel"><h2>Learned changes and their replay gate</h2><table><tr><th>#</th><th>Versions</th><th>Change</th><th>Replay before → after</th><th>Outcome</th><th>When</th></tr>
+        ${r.diffs.map(d => `<tr><td>${d.id}</td><td class="mono">${esc(d.from_version)} → ${esc(d.to_version)}</td><td class="small">${esc(d.description)}</td>
+          <td>${pct(d.replay_before)} → ${pct(d.replay_after)} <span class="muted small">(${d.replay_n})</span></td>
+          <td><span class="pill ${d.status === "shipped" ? "ok" : d.status === "blocked" ? "bad" : "warn"}">${esc(d.status)}</span></td><td class="small">${esc(d.ts)}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">No learned changes yet.</td></tr>`}</table></div>
+        <div class="panel"><h2>Promotion history</h2><table><tr><th>#</th><th>Move</th><th>Status</th><th>Chain</th></tr>${r.promotions.map(p => `<tr><td>${p.id}</td><td>${RUNGS[p.from_rung]} → ${RUNGS[p.to_rung]}</td><td>${esc(p.status)}</td>
+          <td class="small">${p.steps.map(s => `${esc(s.role)}${s.by_name ? " (" + esc(s.by_name) + ")" : ""}: ${esc(s.status)}`).join(" → ")}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">None.</td></tr>`}</table></div>
+        <div class="panel"><h2>Versions</h2><table>${r.versions.map(v => `<tr><td class="mono">${esc(v.version)}</td><td class="small">${esc(v.created_at)}</td><td class="small">${esc(v.note)}</td></tr>`).join("")}</table></div>`;
+    }
+    $("#main").innerHTML = h;
+  },
+
+  async audit() {
+    const f = S.af || {}, size = 50;
+    const kinds = await api(`/api/tenants/${T()}/audit-kinds`);
+    const users = can("users_view") ? await api(`/api/tenants/${T()}/users`) : [];
+    const qs = new URLSearchParams(Object.fromEntries(Object.entries(f).filter(([, v]) => v)));
+    const r = await api(`/api/tenants/${T()}/audit?limit=${size}&offset=${S.auditPage * size}&${qs}`, {}, true);
+    const total = +r.headers.get("X-Total-Count"), rows = await r.json();
+    $("#main").innerHTML = `<div class="filters">
+        <label>Event<select id="f_kind"><option value="">any</option>${kinds.map(k => `<option ${k === f.kind ? "selected" : ""}>${esc(k)}</option>`).join("")}</select></label>
+        <label>Skill<input id="f_skill" value="${esc(f.skill || "")}" size="14"></label>
+        <label>Action<input id="f_action" value="${esc(f.action || "")}" size="10"></label>
+        <label>Person<select id="f_actor"><option value="">anyone</option>${users.map(u => `<option value="${esc(u.id)}" ${u.id === f.actor_id ? "selected" : ""}>${esc(u.name)} (${esc(u.role)})</option>`).join("")}</select></label>
+        <label>From<input type="date" id="f_since" value="${esc(f.since || "")}"></label><label>To<input type="date" id="f_until" value="${esc(f.until || "")}"></label>
+        <button class="primary" onclick="auditFilter()">Filter</button><button onclick="S.af={};S.auditPage=0;show('audit')">Clear</button>
+        <button ${can("audit_export") ? "" : "disabled title='Your role cannot export'"} onclick="exportCsv()">Export CSV</button></div>
+      <div class="panel">${auditTable(rows)}<div class="pager"><button ${S.auditPage ? "" : "disabled"} onclick="S.auditPage--;show('audit')">← Newer</button>
+        <span class="muted small">${total ? S.auditPage * size + 1 : 0}–${Math.min(total, (S.auditPage + 1) * size)} of ${total}</span>
+        <button ${(S.auditPage + 1) * size < total ? "" : "disabled"} onclick="S.auditPage++;show('audit')">Older →</button></div></div>`;
+  },
+
+  async users() {
+    const [users, roles] = await Promise.all([api(`/api/tenants/${T()}/users`), api("/api/roles")]);
+    const edit = can("users"), me = S.me.user;
+    $("#main").innerHTML = `<div class="panel"><h2>People with access to ${esc(S.tenant)}</h2><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Branches</th><th>Status</th><th></th></tr>
+      ${users.map(u => {
+        const locked = !edit || u.id === me.id || (me.role !== "owner" && u.role === "owner");
+        return `<tr><td>${esc(u.name)}</td><td class="small">${esc(u.email)}</td>
+          <td><select ${locked ? "disabled" : ""} onchange="patchUser('${u.id}',{role:this.value})">${roles.roles.map(r => `<option ${r.role === u.role ? "selected" : ""} ${me.role !== "owner" && r.role === "owner" && u.role !== "owner" ? "disabled" : ""}>${r.role}</option>`).join("")}</select></td>
+          <td class="small">${esc(u.tenants.join(", "))}</td><td>${u.active ? '<span class="pill ok">active</span>' : '<span class="pill bad">inactive</span>'}</td>
+          <td><button ${locked ? "disabled" : ""} onclick="patchUser('${u.id}',{active:${!u.active}})">${u.active ? "Deactivate" : "Reactivate"}</button></td></tr>`;
+      }).join("")}</table>
+      ${edit ? `<div class="filters" style="margin-top:12px"><label>Name<input id="nu_name"></label><label>Work email<input id="nu_email" size="26"></label>
+        <label>Role<select id="nu_role">${roles.roles.filter(r => me.role === "owner" || r.role !== "owner").map(r => `<option>${r.role}</option>`).join("")}</select></label>
+        <button class="primary" onclick="addUser()">Add to ${esc(S.tenant)}</button></div>` : `<p class="muted small">Your role can see users but not change them.</p>`}</div>
+      <div class="panel"><h2>What each role can do (enforced by the API)</h2><table><tr><th>Permission</th>${roles.roles.map(r => `<th>${r.role}</th>`).join("")}</tr>
+        ${roles.permissions.map(p => `<tr><td>${esc(p.label)}</td>${roles.roles.map(r => `<td>${p.roles.includes(r.role) ? "✓" : ""}</td>`).join("")}</tr>`).join("")}</table>
+        <p class="muted small">Promotion steps also need the exact role the step names, and one person cannot approve two steps of the same request.</p></div>`;
+  },
+
+  async policy() {
+    const p = await api(`/api/tenants/${T()}/governance/policy`);
+    const roles = ["owner", "reviewer", "compliance", "admin"], edit = can("governance");
+    $("#main").innerHTML = `<div class="panel"><h2>Approval chain for each move up (${esc(p.mode)} mode)</h2>
+      <p class="muted small">List the roles in the order they must approve, separated by commas. Leave a rung empty to let the engine promote on its own when the evidence gates are met. An organisation must keep a chain for Auto within limits.</p>
+      <table><tr><th>Move to</th><th>What it allows</th><th>Chain</th></tr>
+      ${[1, 2, 3].map(r => `<tr><td>${rung(r)}</td><td class="small">${["", "Kaushal writes drafts people edit", "One tap from a person sends the reply", "Kaushal sends by itself in set hours, with weekly sample audits"][r]}</td>
+        <td><input id="ch${r}" size="40" ${edit ? "" : "disabled"} value="${esc((p.chains[r] || []).join(", "))}"></td></tr>`).join("")}</table>
+      <p class="small muted">Roles: ${roles.join(", ")}</p>
+      <button class="primary" ${edit ? "" : "disabled"} onclick="savePolicy()">Save policy</button>${edit ? "" : ` <span class="muted small">Only owner or admin can change this.</span>`}</div>`;
+  },
+};
+
+function auditTable(rows) {
+  return `<table><tr><th>#</th><th>When</th><th>Event</th><th>Person</th><th>Skill</th><th>Level</th><th>Action / path</th><th>Detail</th></tr>
+    ${rows.map(r => { const a = r.detail.actor || {}; const d = {...r.detail}; delete d.actor;
+      return `<tr><td>${r.id}</td><td class="small">${esc((r.ts || "").replace("T", " "))}</td><td><span class="pill ${r.kind === "access_denied" ? "bad" : r.kind.startsWith("promotion") ? "warn" : ""}">${esc(r.kind)}</span></td>
+        <td class="small">${a.name ? esc(a.name) + `<div class="muted">${esc(a.role)}</div>` : '<span class="muted">system</span>'}</td><td>${esc(r.skill || "")}</td>
+        <td>${r.rung != null ? RUNGS[r.rung] : ""}</td><td class="small">${esc(r.action || "")}${r.path ? " · " + esc(r.path) : ""}${r.cost_inr ? `<div class="muted">Rs ${r.cost_inr}</div>` : ""}</td>
+        <td class="mono" style="max-width:340px;word-break:break-word">${esc(JSON.stringify(d)).slice(0, 220)}</td></tr>`; }).join("") || `<tr><td colspan="8" class="muted">No events.</td></tr>`}</table>`;
+}
+
+// ------------------------------------------------------------------ actions
+function decide(id, yes) {
+  const note = prompt(yes ? "Note for the audit log (optional)" : "Why reject? (goes into the audit log)") ?? null;
+  if (note === null) return;
+  guard(() => post(`/api/tenants/${T()}/promotions/${id}/${yes ? "approve" : "reject"}`, {note}), yes ? "Approved" : "Rejected");
+}
+function sendQ(id) {
+  const text = $("#q" + id).value, rule = $("#qr" + id) ? $("#qr" + id).checked : false;
+  guard(() => post(`/api/tenants/${T()}/drafts/${id}/send`, {final_text: text, make_rule: rule}), "Sent");
+}
+async function openSkill(name) {
+  const [d, list] = await Promise.all([api(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}`), api(`/api/tenants/${T()}/skills`)]);
+  const s = list.find(x => x.skill === name);
+  const el = document.createElement("div"); el.className = "drawer";
+  el.innerHTML = `<div style="display:flex;gap:8px;align-items:center"><h2 style="flex:1;margin:0">${esc(name)}</h2><button onclick="this.closest('.drawer').remove()">Close</button></div>
+    <p>${rung(s.rung)} · <span class="pill">${esc(s.status)}</span> · v${esc(s.version)}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+      ${s.status === "proposed" ? `<button class="primary" ${can("skills") ? "" : "disabled"} onclick="skillPost('${esc(name)}','approve')">Approve skill</button><button ${can("skills") ? "" : "disabled"} onclick="skillPost('${esc(name)}','reject')">Reject</button>` : ""}
+      ${s.rung > 0 ? `<button class="danger" ${can("demote") ? "" : "disabled"} onclick="demoteSkill('${esc(name)}',${s.rung})">Move down a level</button>` : ""}
+      <select id="rbv">${d.versions.map(v => `<option>${esc(v.version)}</option>`).join("")}</select><button ${can("rollback") ? "" : "disabled"} onclick="rollbackSkill('${esc(name)}')">Roll back</button>
+      <button onclick="S.regSkill='${esc(name)}';this.closest('.drawer').remove();show('regression')">Regression report</button></div>
+    <h3>Skill package</h3><pre>${esc(d.yaml)}</pre>
+    <h3>Evidence chats (masked)</h3><table>${d.evidence_chats.slice(0, 8).map(c => `<tr><td class="small">${esc(c.message)}</td><td class="small">${esc(c.reply)}</td></tr>`).join("")}</table>`;
+  document.body.appendChild(el);
+}
+async function skillPost(name, act) { document.querySelector(".drawer")?.remove(); guard(() => post(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}/${act}`), "Done"); }
+function demoteSkill(name, r) {
+  const reason = prompt("Reason for moving this skill down (goes into the audit log)"); if (!reason) return;
+  document.querySelector(".drawer")?.remove();
+  guard(() => post(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}/demote`, {to: r - 1, reason}), "Moved down");
+}
+function rollbackSkill(name) {
+  const v = $("#rbv").value; if (!confirm(`Roll ${name} back to version ${v}?`)) return;
+  document.querySelector(".drawer")?.remove();
+  guard(() => post(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}/rollback`, {version: v}), "Rolled back");
+}
+async function runReplay() {
+  $("#replayAll").innerHTML = `<p class="muted">Replaying…</p>`;
+  try {
+    const r = await post(`/api/tenants/${T()}/replay`);
+    $("#replayAll").innerHTML = `<div class="panel"><h2>Branch replay: ${r.frozen_chats} frozen chats</h2>
+      <p>${pct(r.answered_share)} answered · ${pct(r.accuracy_on_answered)} matched the person's real reply · ${r.escalated} escalated · ${r.unknown} left to people</p>
+      <table><tr><th>Skill</th><th>Chats</th><th>Accuracy</th></tr>${Object.entries(r.per_skill).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n}</td><td>${pct(v.accuracy)}</td></tr>`).join("")}</table></div>`;
+  } catch (e) { $("#replayAll").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+function auditFilter() {
+  S.af = {kind: $("#f_kind").value, skill: $("#f_skill").value.trim(), action: $("#f_action").value.trim(), actor_id: $("#f_actor").value,
+          since: $("#f_since").value, until: $("#f_until").value};
+  S.auditPage = 0; show("audit");
+}
+async function exportCsv() {
+  try {
+    const qs = new URLSearchParams(Object.fromEntries(Object.entries(S.af || {}).filter(([, v]) => v)));
+    const r = await api(`/api/tenants/${T()}/audit.csv?${qs}`, {}, true);
+    const blob = await r.blob(), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (r.headers.get("Content-Disposition") || "").match(/filename="(.+)"/)?.[1] || "audit.csv";
+    a.click(); URL.revokeObjectURL(a.href); toast("Exported, and the export itself was logged");
+  } catch (e) { toast(e.message); }
+}
+function patchUser(id, body) { guard(() => post(`/api/tenants/${T()}/users/${id}`, body, "PATCH"), "Saved"); }
+function addUser() {
+  guard(() => post(`/api/tenants/${T()}/users`, {name: $("#nu_name").value, email: $("#nu_email").value, role: $("#nu_role").value}), "Added");
+}
+function savePolicy() {
+  const chains = {};
+  for (const r of [1, 2, 3]) chains[r] = $("#ch" + r).value.split(",").map(s => s.trim()).filter(Boolean);
+  guard(() => post(`/api/tenants/${T()}/governance/policy`, {chains}, "PUT"), "Policy saved");
+}
+boot();
+</script>
+</body>
+</html>

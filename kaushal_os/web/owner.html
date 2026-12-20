@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<title>Kaushal · Owner</title>
+<style>
+  :root { --bg:#f4f3ee; --card:#fff; --ink:#1b1b19; --muted:#6b6a65; --line:#e3e1d8; --accent:#1f6f5c; --accent-ink:#fff;
+          --soft:#e8f1ee; --warn:#9a5800; --warn-soft:#fbf0e0; --bad:#a3262a; --bad-soft:#fbe9e9;
+          --r0:#8a8780; --r1:#3d6fb4; --r2:#8a5cc2; --r3:#1f6f5c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121211; --card:#1d1d1b; --ink:#eeece6; --muted:#a3a198; --line:#33322e; --accent:#5fc3a6; --accent-ink:#0d1f1a;
+            --soft:#1f2e2a; --warn:#e7a54f; --warn-soft:#33281a; --bad:#ef8285; --bad-soft:#3a1f20;
+            --r0:#a3a198; --r1:#7fa8e6; --r2:#b993ea; --r3:#5fc3a6; } }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); padding:12px 16px 8px; display:flex; align-items:center; gap:10px }
+  header .shop { flex:1; min-width:0 } header .shop b { display:block; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  header .shop small { color:var(--muted); font-size:13px }
+  .lang { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 12px; font:inherit; font-size:14px }
+  main { padding:4px 12px 96px; max-width:560px; margin:0 auto }
+  nav.bottom { position:fixed; bottom:0; left:0; right:0; z-index:6; display:flex; background:var(--card); border-top:1px solid var(--line);
+               padding-bottom:env(safe-area-inset-bottom) }
+  nav.bottom button { flex:1; border:0; background:none; color:var(--muted); font:inherit; font-size:13px; padding:8px 0 10px; position:relative }
+  nav.bottom button .ic { display:block; font-size:21px; line-height:1.2 } nav.bottom button.on { color:var(--accent); font-weight:600 }
+  nav.bottom .dot { position:absolute; top:4px; left:calc(50% + 8px); background:var(--bad); color:#fff; border-radius:999px; font-size:11px; padding:0 6px; font-weight:700 }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin:10px 0 }
+  .card.urgent { border-color:var(--bad); box-shadow:0 0 0 1px var(--bad) inset }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap } .grow { flex:1 }
+  .muted { color:var(--muted); font-size:14px } .small { font-size:13px }
+  .msg { background:var(--bg); border-radius:14px 14px 14px 4px; padding:10px 12px; margin:8px 0; font-size:15px }
+  .draft { background:var(--soft); border-radius:14px 14px 4px 14px; padding:10px 12px; margin:8px 0 10px; font-size:15px; white-space:pre-wrap }
+  .draft.practice { background:transparent; border:1px dashed var(--line) }
+  .who { font-size:12px; color:var(--muted); margin-top:6px }
+  button.b { font:inherit; min-height:46px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:0 16px; cursor:pointer }
+  button.b.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600 }
+  button.b.ghost { border-color:transparent; background:none; color:var(--muted) } button.b.danger { color:var(--bad) }
+  button.b:disabled { opacity:.5 } .actions { display:flex; gap:8px } .actions .primary { flex:1 }
+  .badge { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; border-radius:999px; padding:3px 10px; background:var(--bg) }
+  .badge i { width:8px; height:8px; border-radius:50%; display:inline-block } .r0 i { background:var(--r0) } .r1 i { background:var(--r1) } .r2 i { background:var(--r2) } .r3 i { background:var(--r3) }
+  .r0 { color:var(--r0) } .r1 { color:var(--r1) } .r2 { color:var(--r2) } .r3 { color:var(--r3) }
+  .tag { font-size:12px; border-radius:999px; padding:2px 8px; background:var(--bg); color:var(--muted) } .tag.warn { background:var(--warn-soft); color:var(--warn) } .tag.bad { background:var(--bad-soft); color:var(--bad) }
+  .ladder { display:flex; gap:4px; margin:8px 0 4px } .ladder span { flex:1; height:6px; border-radius:3px; background:var(--line) }
+  .ladder span.on0 { background:var(--r0) } .ladder span.on1 { background:var(--r1) } .ladder span.on2 { background:var(--r2) } .ladder span.on3 { background:var(--r3) }
+  .bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; margin:6px 0 } .bar span { display:block; height:100%; background:var(--accent) }
+  textarea, input { font:inherit; width:100%; border:1px solid var(--line); border-radius:12px; padding:10px; background:var(--card); color:var(--ink) }
+  textarea { min-height:96px } label.check { display:flex; gap:8px; align-items:center; font-size:14px; margin:8px 0 }
+  label.check input { width:auto }
+  .banner { display:flex; gap:10px; align-items:center; background:var(--soft); border-radius:14px; padding:12px 14px; margin:10px 0 }
+  .banner.warn { background:var(--warn-soft) } .banner b { display:block }
+  .summary { display:flex; gap:8px; margin:6px 0 4px; flex-wrap:wrap } .summary span { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:14px }
+  h2 { font-size:15px; margin:20px 4px 6px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.03em }
+  .empty { text-align:center; padding:36px 16px } .empty .big { font-size:40px }
+  #toast { position:fixed; left:12px; right:12px; bottom:84px; z-index:9; max-width:536px; margin:0 auto; background:var(--ink); color:var(--bg);
+           border-radius:12px; padding:12px 14px; font-size:15px; display:none } #toast.show { display:block }
+  details summary { cursor:pointer; color:var(--muted); font-size:14px; margin-top:6px }
+  .sheet { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:20; display:flex; align-items:flex-end }
+  .sheet > div { background:var(--card); width:100%; max-width:560px; margin:0 auto; border-radius:18px 18px 0 0; padding:18px }
+</style>
+</head>
+<body>
+<header>
+  <div class="shop"><b id="shopName">…</b><small id="shopSub"></small></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">हिंglish</button>
+</header>
+<main id="view"></main>
+<nav class="bottom" id="nav"></nav>
+<div id="toast"></div>
+<script>
+// ------------------------------------------------------------------ words (English / Hinglish)
+const W = {
+  en: {
+    tabs: ["Replies", "Skills", "Learning", "More"],
+    waiting: n => `${n} waiting`, angry: n => `${n} upset customer${n > 1 ? "s" : ""}`, allClear: "All caught up",
+    allClearSub: "No replies waiting for you.", send: "Send", sendIt: "Send this", edit: "Edit", cancel: "Cancel",
+    sendEdited: "Send my version", writeOwn: "Write my own", alwaysRule: "Always answer like this (make it a rule)",
+    yourReply: "Your reply", customer: "Customer", kaushal: "Kaushal's reply", practice: "Practice answer (not sent to the customer)",
+    angryTitle: "Upset customer: please reply yourself", unknownTitle: "New question: Kaushal has no skill for this yet",
+    suggestion: "Closest past answer (check before sending)", sure: p => `${p}% sure`,
+    newSkills: n => `${n} new skill${n > 1 ? "s" : ""} found in your old chats`, check: "Check",
+    promoTitle: (s, lvl) => `"${s}" is ready for ${lvl}`, promoSub: "It met the bar. Allow it?", allow: "Allow", notYet: "Not yet",
+    proposals: "New skills to check", approve: "Use it", reject: "Not useful", learnedFrom: n => `learned from ${n} chats`,
+    exampleQ: "Customers ask", exampleA: "You usually reply", live: "Skills at work", sensitive: "Money or refund topic: stays at Approve-to-send at most",
+    progress: (h, n, m) => `${h} of ${n} replies checked · ${m}`, needs: r => `needs ${Math.round(r * 100)}%`, now: r => `now ${Math.round(r * 100)}%`,
+    waitingYou: "Waiting for your OK to move up", moveDown: "Move down one level", top: "Highest level", capped: "Highest level for money topics",
+    levels: ["Shadow", "Draft", "Approve-to-send", "Auto within limits"],
+    levelHelp: ["Learning from you. Writes practice answers, sends nothing.", "Writes a draft. You edit and send.",
+                "Ready answer. One tap from you sends it.", "Sends by itself in shop hours. You check a sample each week."],
+    learnHead: "What Kaushal learned", confirmChange: "Is this a new price or policy?", confirmYes: "Yes, it changed",
+    blockedWhy: "Old chats say otherwise, so Kaushal waits for you.", shipped: "Learned", blocked: "Waiting for you", overridden: "Confirmed by you",
+    needsOwner: "Waiting for you", weekly: "Weekly check", weeklySub: n => `${n} replies Kaushal sent by itself. Mark any that were wrong.`,
+    good: "Good", wrong: "Wrong", submitCheck: "Save check", noLearning: "Nothing new yet. Kaushal learns when you edit replies.",
+    report: "Your old chats", hours: h => `≈ ${h} hours of typing on repeated questions`, cost: c => `Model cost so far: Rs ${c} a chat (estimate)`,
+    tryMsg: "Try a customer message", tryPh: "Type what a customer might send…", name: "Customer name (optional)", tryBtn: "Send to Kaushal",
+    samples: "Add 10 sample customer messages", sent: "Recently sent", complain: "Customer complained", complained: "Noted. That skill moved down one level.",
+    shop: "Shop", switchShop: "Open", demo: "Load a demo shop (synthetic chats)", demoWait: "Reading 1,500 synthetic chats… about 15 seconds",
+    noShop: "No skills yet", noShopSub: "Load the demo shop to see how it works, or import your WhatsApp export from the classic dashboard.",
+    otherViews: "Other views", console: "Enterprise console", classic: "Classic dashboard",
+    toastSent: "Sent", toastPromo: (s, l) => `${s} moved up to ${l}`, toastAsk: (s, l) => `${s} can move up to ${l}: waiting for your OK`,
+    toastRule: "Saved as a rule, after checking old chats", toastBlocked: "Kaushal paused this change: old chats disagree. See Learning.",
+    signIn: "Sign in", signInSub: "This shop is part of an organisation. Company sign-in is stubbed in this prototype.",
+  },
+  hi: {
+    tabs: ["Jawab", "Skills", "Seekh", "Aur"],
+    waiting: n => `${n} jawab baaki`, angry: n => `${n} naraaz customer`, allClear: "Sab ho gaya",
+    allClearSub: "Abhi koi jawab baaki nahi.", send: "Bhejo", sendIt: "Yahi bhejo", edit: "Badlo", cancel: "Rehne do",
+    sendEdited: "Mera jawab bhejo", writeOwn: "Khud likho", alwaysRule: "Hamesha aise hi jawab do (rule bana do)",
+    yourReply: "Aapka jawab", customer: "Customer", kaushal: "Kaushal ka jawab", practice: "Practice jawab (customer ko nahi gaya)",
+    angryTitle: "Customer naraaz hai: aap khud jawab dijiye", unknownTitle: "Naya sawaal: iska skill abhi nahi hai",
+    suggestion: "Purana milta-julta jawab (bhejne se pehle dekh lijiye)", sure: p => `${p}% pakka`,
+    newSkills: n => `Purani chats me ${n} naye skill mile`, check: "Dekho",
+    promoTitle: (s, lvl) => `"${s}" ab ${lvl} ke liye taiyaar hai`, promoSub: "Isne shart poori ki. Ijazat dein?", allow: "Haan, de do", notYet: "Abhi nahi",
+    proposals: "Naye skill dekhiye", approve: "Use karo", reject: "Kaam ka nahi", learnedFrom: n => `${n} chats se seekha`,
+    exampleQ: "Customer poochte hain", exampleA: "Aap aksar kehte hain", live: "Kaam par skills", sensitive: "Paise / refund wala topic: Approve-to-send se upar nahi jayega",
+    progress: (h, n, m) => `${n} me se ${h} jawab check hue · ${m}`, needs: r => `chahiye ${Math.round(r * 100)}%`, now: r => `abhi ${Math.round(r * 100)}%`,
+    waitingYou: "Upar jaane ke liye aapki haan chahiye", moveDown: "Ek level neeche karo", top: "Sabse upar ka level", capped: "Paise wale topic ka sabse upar level",
+    levels: ["Shadow", "Draft", "Approve-to-send", "Auto within limits"],
+    levelHelp: ["Aapse seekh raha hai. Practice jawab likhta hai, kuch nahi bhejta.", "Draft likhta hai. Aap badal ke bhejte hain.",
+                "Jawab taiyaar. Aapke ek tap se jaata hai.", "Dukaan ke time me khud bhejta hai. Har hafte aap kuch jawab check karte hain."],
+    learnHead: "Kaushal ne kya seekha", confirmChange: "Kya ye naya rate ya policy hai?", confirmYes: "Haan, badal gaya",
+    blockedWhy: "Purani chats me kuch aur likha hai, isliye Kaushal aapka intezaar kar raha hai.", shipped: "Seekh liya", blocked: "Aapka intezaar", overridden: "Aapne confirm kiya",
+    needsOwner: "Aapka intezaar", weekly: "Hafte ki jaanch", weeklySub: n => `Kaushal ne ${n} jawab khud bheje. Jo galat the unhe mark kijiye.`,
+    good: "Sahi", wrong: "Galat", submitCheck: "Jaanch save karo", noLearning: "Abhi kuch naya nahi. Jab aap jawab badalte hain, Kaushal seekhta hai.",
+    report: "Aapki purani chats", hours: h => `Repeat sawaalon par ≈ ${h} ghante typing`, cost: c => `Ab tak model ka kharcha: Rs ${c} har chat (andaaza)`,
+    tryMsg: "Customer ka message try karo", tryPh: "Customer kya bhej sakta hai, likhiye…", name: "Customer ka naam (optional)", tryBtn: "Kaushal ko bhejo",
+    samples: "10 sample customer messages daalo", sent: "Haal me bheje gaye", complain: "Customer ne shikayat ki", complained: "Note kiya. Wo skill ek level neeche gaya.",
+    shop: "Dukaan", switchShop: "Kholo", demo: "Demo dukaan load karo (synthetic chats)", demoWait: "1,500 synthetic chats padh raha hai… lagbhag 15 second",
+    noShop: "Abhi koi skill nahi", noShopSub: "Demo dukaan load karke dekhiye, ya classic dashboard se WhatsApp export import kijiye.",
+    otherViews: "Doosre view", console: "Enterprise console", classic: "Classic dashboard",
+    toastSent: "Bhej diya", toastPromo: (s, l) => `${s} ab ${l} par hai`, toastAsk: (s, l) => `${s} ${l} par ja sakta hai: aapki haan ka intezaar`,
+    toastRule: "Purani chats check karke rule bana diya", toastBlocked: "Kaushal ne ye badlaav roka: purani chats alag kehti hain. Seekh me dekhiye.",
+    signIn: "Sign in", signInSub: "Ye dukaan ek organisation ka hissa hai. Company sign-in is prototype me stub hai.",
+  },
+};
+const SAMPLES = {
+  chai_patti: ["bhai mera order kab aayega? KO-48213", "where is my order KO-55120", "COD available hai kya",
+    "what are the shipping charges", "discount code hai koi?", "I want to cancel my order KO-77310",
+    "100 packet chahiye office ke liye bulk me", "payment failed but money got deducted", "return kaise kare",
+    "Bakwas service!!! order KO-11873 abhi tak nahi aaya"],
+};
+let lang = localStorage.getItem("kaushal_lang") || "en";
+let tab = 0, editing = null, cache = {};
+const t = () => W[lang];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const pretty = s => esc(s).replace(/&lt;(NAME|PHONE|EMAIL|UPI|AADHAAR|PAN|CARD|PIN)[_0-9]*&gt;/g, (_, k) => `<span class="tag">${k.toLowerCase()}</span>`);
+const tenant = () => localStorage.getItem("kaushal_tenant") || "chai_patti";
+const T = () => encodeURIComponent(tenant());
+function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 3200); }
+
+async function api(path, opts = {}) {
+  const headers = {"Content-Type": "application/json"};
+  const tok = localStorage.getItem("kaushal_token");
+  if (tok) headers.Authorization = "Bearer " + tok;
+  const r = await fetch(path, {headers, ...opts});
+  const body = await r.json().catch(() => ({}));
+  if (r.status === 401) { signInSheet(); throw new Error(body.detail || "sign in needed"); }
+  if (!r.ok) throw new Error(body.detail || r.statusText);
+  return body;
+}
+const post = (p, b) => api(p, {method: "POST", body: JSON.stringify(b || {})});
+
+function badge(r) { return `<span class="badge r${r}"><i></i>${esc(t().levels[r])}</span>`; }
+function ladder(r) { return `<div class="ladder">${[0,1,2,3].map(i => `<span class="${i <= r ? "on" + r : ""}"></span>`).join("")}</div>`; }
+function toggleLang() { lang = lang === "en" ? "hi" : "en"; localStorage.setItem("kaushal_lang", lang); render(); }
+
+function nav() {
+  const q = cache.queue ? cache.queue.length : 0;
+  const learn = (cache.diffs || []).filter(d => ["blocked", "needs_owner"].includes(d.status)).length;
+  const ic = ["💬", "🧠", "📈", "☰"], dots = [q, (cache.skills || []).filter(s => s.status === "proposed").length, learn, 0];
+  $("#nav").innerHTML = t().tabs.map((n, i) => `<button class="${i === tab ? "on" : ""}" onclick="go(${i})"><span class="ic">${ic[i]}</span>${esc(n)}${dots[i] ? `<span class="dot">${dots[i]}</span>` : ""}</button>`).join("");
+  $("#langBtn").textContent = lang === "en" ? "हिंglish" : "English";
+}
+function go(i) { tab = i; editing = null; render(); window.scrollTo(0, 0); }
+
+async function refresh() {
+  const [queue, skills, diffs, promos] = await Promise.all([
+    api(`/api/tenants/${T()}/inbox`), api(`/api/tenants/${T()}/skills`), api(`/api/tenants/${T()}/diffs`),
+    api(`/api/tenants/${T()}/promotions?status=pending`)]);
+  const order = {escalated: 0, pending: 1, unknown: 2, shadow: 3};
+  queue.sort((a, b) => (order[a.status] - order[b.status]) || (b.id - a.id));
+  cache = {queue, skills, diffs, promos};
+  $("#shopName").textContent = tenant().replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  $("#shopSub").textContent = `${skills.filter(s => s.status === "approved").length} skills · prototype, synthetic data`;
+}
+
+async function render() {
+  nav();
+  try { await refresh(); } catch (e) { $("#view").innerHTML = `<div class="card">${esc(e.message)}</div>`; return; }
+  nav();
+  $("#view").innerHTML = [viewQueue, viewSkills, viewLearning, viewMore][tab]();
+  if (tab === 2) loadWeekly();
+}
+
+// ------------------------------------------------------------------ Replies (first screen)
+function viewQueue() {
+  const q = cache.queue, x = t();
+  if (!cache.skills.length) return emptyShop();
+  const angry = q.filter(d => d.status === "escalated").length;
+  const proposed = cache.skills.filter(s => s.status === "proposed").length;
+  const mine = cache.promos.filter(p => (p.steps.find(s => s.status === "waiting") || {}).role === "owner");
+  let h = `<div class="summary"><span>${q.length ? x.waiting(q.length) : "✓ " + x.allClear}</span>${angry ? `<span style="color:var(--bad)">${x.angry(angry)}</span>` : ""}</div>`;
+  h += mine.map(p => `<div class="banner"><div class="grow"><b>${esc(x.promoTitle(p.skill, x.levels[p.to_rung]))}</b>
+      <span class="muted small">${esc(x.promoSub)} ${esc(x.levelHelp[p.to_rung])}</span>
+      <div class="muted small">${p.evidence.decisions} · ok ${Math.round(p.evidence.ok_rate * 100)}% · replay ${Math.round(p.evidence.replay_accuracy * 100)}%</div>
+      <div class="actions" style="margin-top:8px"><button class="b primary" onclick="decide(${p.id}, true)">${x.allow}</button><button class="b" onclick="decide(${p.id}, false)">${x.notYet}</button></div></div></div>`).join("");
+  if (proposed) h += `<div class="banner warn" onclick="go(1)"><div class="grow"><b>${esc(x.newSkills(proposed))}</b></div><button class="b">${x.check}</button></div>`;
+  if (!q.length) return h + `<div class="empty"><div class="big">☕</div><b>${x.allClear}</b><p class="muted">${x.allClearSub}</p>
+      ${SAMPLES[tenant()] && cache.skills.some(s => s.status === "approved") ? `<button class="b" onclick="addSamples()">${x.samples}</button>` : ""}</div>`;
+  return h + q.map(card).join("");
+}
+function card(d) {
+  const x = t(), sk = d.skill ? `<b>${esc(d.skill)}</b>` : "", conf = d.confidence != null ? `<span class="muted small">${x.sure(Math.round(d.confidence * 100))}</span>` : "";
+  const top = d.status === "escalated" ? `<div class="row"><span class="tag bad">⚠ ${esc(x.angryTitle)}</span></div>`
+    : d.status === "unknown" ? `<div class="row"><span class="tag warn">${esc(x.unknownTitle)}</span></div>`
+    : `<div class="row">${sk}${d.rung != null ? badge(d.rung) : ""}<span class="grow"></span>${conf}</div>`;
+  const draft = d.draft_for_owner || d.draft || "";
+  const label = d.status === "shadow" ? x.practice : d.status === "unknown" ? x.suggestion : d.status === "escalated" ? x.suggestion : x.kaushal;
+  let body = `<div class="who">${x.customer}</div><div class="msg">${pretty(d.message)}</div>`;
+  if (editing === d.id || d.status === "escalated" || (d.status === "unknown" && !draft)) {
+    body += `<div class="who">${x.yourReply}</div><textarea id="ed${d.id}">${esc(draft)}</textarea>
+      ${d.skill && d.status !== "escalated" ? `<label class="check"><input type="checkbox" id="rule${d.id}"> ${esc(x.alwaysRule)}</label>` : ""}
+      <div class="actions" style="margin-top:8px"><button class="b primary" onclick="sendEdited(${d.id})">${x.sendEdited}</button>
+      ${editing === d.id ? `<button class="b ghost" onclick="editing=null;render()">${x.cancel}</button>` : ""}</div>`;
+  } else {
+    body += `<div class="who">${esc(label)}</div><div class="draft ${d.status === "shadow" || d.status === "unknown" ? "practice" : ""}">${pretty(draft)}</div>
+      <div class="actions"><button class="b primary" onclick="sendAsIs(${d.id})">✓ ${d.status === "pending" ? x.send : x.sendIt}</button>
+      <button class="b" onclick="editing=${d.id};render()">✎ ${d.status === "shadow" ? x.writeOwn : x.edit}</button></div>`;
+  }
+  return `<div class="card ${d.status === "escalated" ? "urgent" : ""}">${top}${body}</div>`;
+}
+function after(res) {
+  const x = t();
+  if (res && res.promotion) {
+    const p = res.promotion;
+    if (p.pending_request) toast(x.toastAsk(p.skill, x.levels[p.to])); else toast(x.toastPromo(p.skill, x.levels[p.to]));
+  } else if (res && res.diff && res.diff.status === "shipped") toast(x.toastRule);
+  else if (res && res.diff && ["blocked", "needs_owner"].includes(res.diff.status)) toast(x.toastBlocked);
+  else toast("✓ " + x.toastSent);
+}
+async function sendAsIs(id) {
+  const d = cache.queue.find(q => q.id === id);
+  const body = d && d.status === "pending" ? {} : {final_text: d ? (d.draft_for_owner || d.draft) : null};
+  try { after(await post(`/api/tenants/${T()}/drafts/${id}/send`, body)); } catch (e) { toast(e.message); }
+  render();
+}
+async function sendEdited(id) {
+  const text = $("#ed" + id).value.trim(); if (!text) return;
+  const rule = $("#rule" + id) ? $("#rule" + id).checked : false;
+  try { after(await post(`/api/tenants/${T()}/drafts/${id}/send`, {final_text: text, make_rule: rule})); } catch (e) { toast(e.message); }
+  editing = null; render();
+}
+async function decide(id, yes) {
+  try {
+    const r = await post(`/api/tenants/${T()}/promotions/${id}/${yes ? "approve" : "reject"}`, {});
+    if (r.status === "approved") toast(t().toastPromo(r.skill, t().levels[r.to_rung])); else toast("✓");
+  } catch (e) { toast(e.message); }
+  render();
+}
+
+// ------------------------------------------------------------------ Skills
+function viewSkills() {
+  const x = t(), sk = cache.skills;
+  if (!sk.length) return emptyShop();
+  const prop = sk.filter(s => s.status === "proposed"), live = sk.filter(s => s.status === "approved");
+  let h = "";
+  if (prop.length) h += `<h2>${x.proposals}</h2>` + prop.map(s => `<div class="card"><div class="row"><b class="grow">${esc(s.skill)}</b>
+      ${s.sensitive ? `<span class="tag warn">₹</span>` : ""}<span class="muted small">${x.learnedFrom(s.evidence.learned_from)}</span></div>
+      <div class="who">${x.exampleQ}</div><div class="msg">${pretty(s.example)}</div>
+      <div class="who">${x.exampleA}</div><div class="draft">${pretty(s.example_reply)}</div>
+      <div class="actions"><button class="b primary" onclick="skillAct('${esc(s.skill)}','approve')">✓ ${x.approve}</button>
+      <button class="b" onclick="skillAct('${esc(s.skill)}','reject')">${x.reject}</button></div></div>`).join("");
+  h += `<h2>${x.live}</h2>`;
+  h += `<div class="card muted small">${x.levels.map((l, i) => `<div style="margin:4px 0">${badge(i)} ${esc(x.levelHelp[i])}</div>`).join("")}</div>`;
+  h += live.map(s => {
+    const g = s.next_gate;
+    let prog = "";
+    if (s.pending_promotion) prog = `<div class="tag warn" style="display:inline-block;margin-top:4px">${esc(x.waitingYou)}: ${esc(x.levels[s.pending_promotion.to])}</div>`;
+    else if (g.capped) prog = `<div class="muted small">${g.why === "sensitive" ? x.capped : x.top}</div>`;
+    else prog = `<div class="muted small">→ ${esc(x.levels[g.to])}: ${esc(x.progress(Math.min(g.have, g.need), g.need, `${x.now(g.rate)}, ${x.needs(g.rate_needed)}`))}</div>
+      <div class="bar"><span style="width:${Math.min(100, 100 * g.have / g.need)}%"></span></div>`;
+    return `<div class="card"><div class="row"><b class="grow">${esc(s.skill)}</b>${badge(s.rung)}</div>${ladder(s.rung)}
+      <div class="muted small">${esc(x.levelHelp[s.rung])}</div>${s.sensitive ? `<div class="tag warn" style="display:inline-block;margin:6px 0">₹ ${esc(x.sensitive)}</div>` : ""}${prog}
+      <details><summary>${x.exampleQ}</summary><div class="msg">${pretty(s.example)}</div><div class="draft">${pretty(s.example_reply)}</div>
+      ${s.rung > 0 ? `<button class="b danger" onclick="demote('${esc(s.skill)}', ${s.rung - 1})">↓ ${x.moveDown}</button>` : ""}</details></div>`;
+  }).join("");
+  return h;
+}
+async function skillAct(name, act) { try { await post(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}/${act}`); toast("✓"); } catch (e) { toast(e.message); } render(); }
+async function demote(name, to) { try { await post(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}/demote`, {to, reason: "owner moved it down from the phone"}); toast("✓"); } catch (e) { toast(e.message); } render(); }
+
+// ------------------------------------------------------------------ Learning
+function viewLearning() {
+  const x = t(), d = cache.diffs;
+  const wait = d.filter(v => ["blocked", "needs_owner"].includes(v.status)), done = d.filter(v => !["blocked", "needs_owner"].includes(v.status));
+  let h = `<div id="weekly"></div>`;
+  if (wait.length) h += `<h2>${x.confirmChange}</h2>` + wait.map(v => `<div class="card"><div class="row"><b class="grow">${esc(v.skill)}</b><span class="tag warn">${x.needsOwner}</span></div>
+      <p>${esc(v.description)}</p><p class="muted small">${esc(x.blockedWhy)} (${Math.round(v.replay_before * 100)}% → ${Math.round(v.replay_after * 100)}%, ${v.replay_n} chats)</p>
+      <div class="actions"><button class="b primary" onclick="override(${v.id})">${x.confirmYes}</button></div></div>`).join("");
+  h += `<h2>${x.learnHead}</h2>`;
+  h += done.length ? done.map(v => `<div class="card"><div class="row"><b class="grow">${esc(v.skill)}</b><span class="tag">${esc({shipped: x.shipped, overridden: x.overridden}[v.status] || v.status)}</span></div>
+      <p class="small">${esc(v.description)}</p><p class="muted small">v${esc(v.from_version)} → v${esc(v.to_version)} · ${Math.round(v.replay_before * 100)}% → ${Math.round(v.replay_after * 100)}% (${v.replay_n})</p></div>`).join("")
+    : `<p class="muted" style="padding:0 4px">${x.noLearning}</p>`;
+  return h;
+}
+async function override(id) { try { await post(`/api/tenants/${T()}/diffs/${id}/override`); toast("✓"); } catch (e) { toast(e.message); } render(); }
+async function loadWeekly() {
+  const x = t(), el = $("#weekly"); if (!el) return;
+  const autos = cache.skills.filter(s => s.status === "approved" && s.rung === 3);
+  let h = "";
+  for (const s of autos) {
+    const rows = await api(`/api/tenants/${T()}/skills/${encodeURIComponent(s.skill)}/audit-sample`).catch(() => []);
+    if (!rows.length) continue;
+    h += `<h2>${x.weekly}: ${esc(s.skill)}</h2><div class="card"><p class="muted small">${esc(x.weeklySub(rows.length))}</p>` +
+      rows.map(r => `<div style="border-top:1px solid var(--line);padding:8px 0"><div class="msg">${pretty(r.message)}</div><div class="draft">${pretty(r.draft_for_owner || r.draft)}</div>
+        <label class="check"><input type="checkbox" class="wrong" data-id="${r.id}"> ${x.wrong}</label></div>`).join("") +
+      `<button class="b primary" onclick="saveWeekly('${esc(s.skill)}')">${x.submitCheck}</button></div>`;
+  }
+  el.innerHTML = h;
+}
+async function saveWeekly(name) {
+  const verdicts = {}; document.querySelectorAll(".wrong").forEach(c => verdicts[c.dataset.id] = !c.checked);
+  try { const r = await post(`/api/tenants/${T()}/skills/${encodeURIComponent(name)}/audit-review`, {verdicts}); toast(r.demotion ? "↓ " + r.demotion.reason : "✓"); } catch (e) { toast(e.message); }
+  render();
+}
+
+// ------------------------------------------------------------------ More
+function viewMore() {
+  const x = t();
+  return `<div class="card" id="report"><b>${x.report}</b><p class="muted">…</p></div>
+    <div class="card"><b>${x.tryMsg}</b><textarea id="tryText" placeholder="${esc(x.tryPh)}" style="margin-top:8px;min-height:70px"></textarea>
+      <input id="tryName" placeholder="${esc(x.name)}" style="margin-top:8px">
+      <div class="actions" style="margin-top:8px"><button class="b primary" onclick="tryMsg()">${x.tryBtn}</button></div>
+      ${SAMPLES[tenant()] ? `<button class="b ghost" onclick="addSamples()">+ ${x.samples}</button>` : ""}</div>
+    <h2>${x.sent}</h2><div id="sent"><p class="muted">…</p></div>
+    <h2>${x.shop}</h2><div class="card"><div class="row"><input id="shopIn" value="${esc(tenant())}" class="grow" style="width:auto"><button class="b" onclick="switchShop()">${x.switchShop}</button></div>
+      <button class="b ghost" style="margin-top:6px" onclick="loadDemo()">${x.demo}</button></div>
+    <h2>${x.otherViews}</h2><div class="card"><a href="/console">${x.console}</a> · <a href="/classic">${x.classic}</a></div>`;
+}
+async function loadMore() {
+  if (tab !== 3) return;
+  const x = t();
+  api(`/api/tenants/${T()}/report`).then(r => {
+    const hrs = r.top_questions.reduce((a, q) => a + q.hours, 0).toFixed(0);
+    $("#report").innerHTML = `<b>${x.report}</b><p>${r.history_chats} chats · ${Math.round(r.covered_share * 100)}%</p><p class="muted">${x.hours(hrs)}</p><p class="muted small">${x.cost(r.serving.model_cost_inr_per_chat)}</p>`;
+  }).catch(() => {});
+  const rows = await api(`/api/tenants/${T()}/sent?limit=15`).catch(() => []);
+  $("#sent").innerHTML = rows.length ? rows.map(r => `<div class="card"><div class="row"><b class="grow small">${esc(r.skill || "—")}</b><span class="tag">${esc(r.status === "auto_sent" ? "auto" : r.status === "sent" ? "✓" : "you")}</span></div>
+      <div class="msg">${pretty(r.message)}</div><div class="draft">${pretty(r.final || r.draft)}</div>
+      ${r.skill ? `<button class="b ghost danger" onclick="complain(${r.id})">${x.complain}</button>` : ""}</div>`).join("") : `<p class="muted" style="padding:0 4px">—</p>`;
+}
+async function tryMsg() {
+  const text = $("#tryText").value.trim(); if (!text) return;
+  try { await post(`/api/tenants/${T()}/messages`, {text, customer_name: $("#tryName").value.trim() || null}); go(0); } catch (e) { toast(e.message); }
+}
+async function addSamples() {
+  const names = ["Priya", "Rahul", "Ananya", "Vikram", "Sneha", "Arjun", "Kavya", "Rohit", "Neha", "Aditya"];
+  try { for (const [i, text] of (SAMPLES[tenant()] || []).entries()) await post(`/api/tenants/${T()}/messages`, {text, customer_name: names[i]}); } catch (e) { toast(e.message); }
+  go(0);
+}
+async function complain(id) { try { const r = await post(`/api/tenants/${T()}/drafts/${id}/complaint`); toast(r.demoted ? t().complained : "✓"); } catch (e) { toast(e.message); } render(); }
+function switchShop() { localStorage.setItem("kaushal_tenant", $("#shopIn").value.trim() || "chai_patti"); go(0); }
+async function loadDemo() {
+  toast(t().demoWait);
+  try { await post(`/api/tenants/${T()}/demo-seed`, {vertical: "d2c", conversations: 1500}); } catch (e) { toast(e.message); }
+  go(1);
+}
+function emptyShop() {
+  const x = t();
+  return `<div class="empty"><div class="big">🏪</div><b>${x.noShop}</b><p class="muted">${x.noShopSub}</p>
+    <button class="b primary" onclick="loadDemo()">${x.demo}</button></div>`;
+}
+
+// ------------------------------------------------------------------ sign-in (organisation shops only; SSO stubbed)
+async function signInSheet() {
+  if ($(".sheet")) return;
+  const info = await fetch("/api/auth/sso").then(r => r.json()).catch(() => ({}));
+  const el = document.createElement("div"); el.className = "sheet";
+  el.innerHTML = `<div><b>${t().signIn}</b><p class="muted small">${esc(t().signInSub)}</p>
+    ${(info.dev_users || []).map(u => `<button class="b" style="width:100%;margin:4px 0;text-align:left" onclick="signIn('${esc(u.email)}')">${esc(u.name)} <span class="muted small">· ${esc(u.role)}</span></button>`).join("")}
+    <button class="b ghost" onclick="this.closest('.sheet').remove()">${t().cancel}</button></div>`;
+  document.body.appendChild(el);
+}
+async function signIn(email) {
+  const r = await fetch("/api/auth/sso/stub-login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email})});
+  if (r.ok) { localStorage.setItem("kaushal_token", (await r.json()).token); $(".sheet").remove(); render(); }
+}
+
+const _render = render;
+render = async function () { await _render(); if (tab === 3) loadMore(); };
+render();
+</script>
+</body>
+</html>

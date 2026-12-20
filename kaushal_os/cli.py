@@ -26,6 +26,9 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--port", type=int, default=8000)
     s.add_argument("--db", default="kaushal.db")
 
+    cd = sub.add_parser("console-demo", help="build the synthetic NBFC organisation for the enterprise console")
+    cd.add_argument("--db", default="kaushal.db")
+
     v = sub.add_parser("validate", help="validate Kaushal Skill YAML files")
     v.add_argument("files", nargs="+")
 
@@ -38,7 +41,7 @@ def main(argv: list[str] | None = None) -> None:
     m.add_argument("--out", default="mined_skills")
 
     g = sub.add_parser("synth", help="write synthetic history (JSONL and a WhatsApp-style export)")
-    g.add_argument("--vertical", default="d2c", choices=["d2c", "coaching"])
+    g.add_argument("--vertical", default="d2c", choices=["d2c", "coaching", "nbfc"])
     g.add_argument("-n", type=int, default=1000)
     g.add_argument("--seed", type=int, default=7)
     g.add_argument("--out", default="data")
@@ -56,6 +59,14 @@ def main(argv: list[str] | None = None) -> None:
         from .api import create_app
 
         uvicorn.run(create_app(a.db), host=a.host, port=a.port)
+    elif a.cmd == "console-demo":
+        from .api import create_app
+        from .console_demo import build
+
+        app = create_app(a.db)
+        if app.state.gov.any_users():
+            sys.exit(f"{a.db} already has an organisation; use a new --db")
+        print(json.dumps(build(app.state.gov, app.state.eng), indent=2))
     elif a.cmd == "validate":
         from .skill_spec import validate
 
